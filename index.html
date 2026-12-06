@@ -1,0 +1,3286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kahraba | كهربا - تحديث وتقفيل إلكترونيات السيارات (OEM+)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --card: #111a2e;
+      --card-hover: #16223b;
+      --card-border: #22304d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-dark: #0d9488;
+      --accent-glow: rgba(45, 212, 191, 0.18);
+      --warn: #fbbf24;
+      --danger: #f43f5e;
+      --wa: #25d366;
+      --radius: 18px;
+      --shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-ar);
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(45, 212, 191, 0.08), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(59, 130, 246, 0.08), transparent 38%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .en, .num { font-family: var(--font-en); letter-spacing: 0.3px; }
+    .mono { font-family: var(--font-mono); }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- الهيدر وشريط التنقل ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      max-width: 1160px;
+      margin: 0 auto;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #041e1a;
+      display: grid;
+      place-items: center;
+      font-size: 1.25em;
+      box-shadow: 0 0 20px rgba(45, 212, 191, 0.35);
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .logo-text .brand-en {
+      font-family: var(--font-en);
+      font-size: 1.35em;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+    .logo-text .brand-ar {
+      font-size: 0.78em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.88em;
+    }
+    nav.desktop-nav a {
+      color: var(--muted);
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    nav.desktop-nav a:hover,
+    nav.desktop-nav a.active {
+      color: var(--accent);
+      background: rgba(45, 212, 191, 0.09);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .currency-toggle {
+      background: var(--card);
+      color: var(--warn);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .currency-toggle:hover {
+      border-color: var(--warn);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.2em;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 20px;
+      gap: 8px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .mobile-nav a:hover {
+      background: var(--card);
+      color: var(--accent);
+    }
+
+    @media (max-width: 980px) {
+      nav.desktop-nav { display: none; }
+      .mobile-menu-btn { display: grid; place-items: center; }
+    }
+
+    /* ---------- الأزرار ---------- */
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--wa);
+      color: #042111;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.94em;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+    }
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #04211c;
+      padding: 11px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.94em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(45, 212, 191, 0.32);
+    }
+    .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.94em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .outline-btn:hover {
+      background: rgba(45, 212, 191, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- قسم الواجهة (Hero) ---------- */
+    .hero {
+      padding: 58px 20px 44px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.86em;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .hero h1 span.en {
+      background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 690px;
+      margin: 0 auto 28px;
+      font-size: 1.06em;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .stat-box {
+      background: rgba(17, 26, 46, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 1.5em;
+      color: var(--accent);
+    }
+    .stat-box span {
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+
+    /* ---------- البطاقات والأقسام ---------- */
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 34px;
+      margin: 34px 0;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: 1.65em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 span.tag {
+      font-size: 0.55em;
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-family: var(--font-en);
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96em;
+      margin-top: 4px;
+    }
+
+    /* ---------- أدوات التصفية والمدخلات ---------- */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-tab {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      padding: 8px 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.88em;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .filter-tab:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .filter-tab.active {
+      background: var(--accent);
+      color: #04211c;
+      border-color: var(--accent);
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96em;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+    }
+
+    /* ---------- 1. كتالوج المنتجات (Storefront) ---------- */
+    .catalog-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .product-card {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+    .product-card.in-bundle {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1.5px var(--accent), 0 10px 25px rgba(45, 212, 191, 0.15);
+    }
+    .product-media {
+      position: relative;
+      height: 185px;
+      background: #050912;
+      overflow: hidden;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+      cursor: zoom-in;
+    }
+    .product-card:hover .product-media img {
+      transform: scale(1.06);
+    }
+    .zoom-photo-btn {
+      position: absolute;
+      bottom: 38px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(6px);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.74em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .zoom-photo-btn:hover {
+      background: var(--accent);
+      color: #04211c;
+      border-color: var(--accent);
+    }
+    .product-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 11, 20, 0.92) 0%, rgba(7, 11, 20, 0.2) 55%, rgba(7, 11, 20, 0.45) 100%);
+      pointer-events: none;
+    }
+    .product-top-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+    }
+    .badge-stock {
+      font-size: 0.74em;
+      padding: 4px 10px;
+      border-radius: 50px;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(6px);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      font-weight: 700;
+    }
+    .badge-brand-pill {
+      font-family: var(--font-en);
+      font-size: 0.74em;
+      padding: 4px 10px;
+      border-radius: 50px;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(6px);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      font-weight: 700;
+    }
+    .product-bottom-meta {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78em;
+      color: #e2e8f0;
+      z-index: 2;
+    }
+    .product-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-card h3 {
+      font-size: 1.08em;
+      margin-bottom: 6px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .product-card p {
+      color: var(--muted);
+      font-size: 0.88em;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--card);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--card-border);
+    }
+    .product-price {
+      font-family: var(--font-en);
+      font-size: 1.25em;
+      font-weight: 800;
+      color: var(--warn);
+    }
+    .product-time {
+      font-size: 0.8em;
+      color: var(--muted);
+    }
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .btn-add-bundle {
+      background: var(--card-hover);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-add-bundle:hover,
+    .btn-add-bundle.added {
+      background: var(--accent);
+      color: #04211c;
+    }
+    .btn-wa-mini {
+      background: rgba(37, 211, 102, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-wa-mini:hover {
+      background: var(--wa);
+      color: #042111;
+    }
+
+    /* ---------- 2. أرشيف الموديلات قبل وبعد (Before & After Slider + Side-by-Side) ---------- */
+    .archive-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    }
+    .archive-card {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .archive-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .ba-stage {
+      position: relative;
+      height: 235px;
+      background: #050912;
+      overflow: hidden;
+      border-bottom: 1px solid var(--card-border);
+      user-select: none;
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ba-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ba-before-img {
+      filter: brightness(0.84) saturate(0.75);
+    }
+    .ba-after-img {
+      filter: brightness(1.05) saturate(1.18) contrast(1.05);
+    }
+    .ba-ambient-tint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.35;
+    }
+    .ba-before-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.9);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #04211c;
+      font-weight: 800;
+      font-size: 0.85em;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      border: 2px solid #fff;
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+      margin: 0;
+    }
+    .ba-label-after {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.73em;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      pointer-events: none;
+    }
+    .ba-label-before {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+      font-size: 0.73em;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      pointer-events: none;
+    }
+    .ba-hint-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      background: rgba(7, 11, 20, 0.85);
+      color: var(--text);
+      font-size: 0.72em;
+      padding: 3px 12px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    img[data-wiki] {
+      opacity: 0.15;
+      transition: opacity 0.35s ease, transform 0.45s ease, filter 0.35s ease;
+    }
+    img[data-wiki].loaded {
+      opacity: 1;
+    }
+
+    /* وضع عرض الصورتين جنباً إلى جنب (Side by Side) */
+    .ba-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 235px;
+      background: #050912;
+      border-bottom: 1px solid var(--card-border);
+      gap: 2px;
+    }
+    .ba-split-pane {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+    .ba-split-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ba-split-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      left: 8px;
+      text-align: center;
+      background: rgba(7, 11, 20, 0.88);
+      font-size: 0.74em;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .archive-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .archive-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .archive-year {
+      color: var(--muted);
+      font-size: 0.82em;
+      background: var(--card);
+      padding: 2px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .archive-notes {
+      color: var(--muted);
+      font-size: 0.89em;
+      margin-bottom: 14px;
+    }
+    .mod-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .mod-tag {
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      color: var(--accent);
+      font-size: 0.79em;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .archive-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88em;
+      color: var(--muted);
+    }
+    .archive-meta strong {
+      font-family: var(--font-en);
+      color: var(--warn);
+      font-size: 1.1em;
+    }
+    .archive-card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    /* ---------- 3. حاسبة الباقات (Package Builder) ---------- */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .builder-layout { grid-template-columns: 1fr; }
+    }
+    .builder-checklist {
+      display: grid;
+      gap: 10px;
+    }
+    .builder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      padding: 13px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .builder-item:hover {
+      border-color: var(--accent);
+    }
+    .builder-item.checked {
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.08);
+    }
+    .builder-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .builder-item-left input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .builder-item-title {
+      font-weight: 600;
+      font-size: 0.95em;
+    }
+    .builder-item-sub {
+      font-size: 0.8em;
+      color: var(--muted);
+    }
+    .builder-item-price {
+      font-family: var(--font-en);
+      font-weight: 700;
+      color: var(--warn);
+      white-space: nowrap;
+    }
+
+    .builder-summary-card {
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 24px;
+      position: sticky;
+      top: 84px;
+    }
+    .discount-banner {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px dashed var(--warn);
+      color: var(--warn);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86em;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 0.94em;
+    }
+    .summary-line.discount {
+      color: #4ade80;
+      font-weight: 600;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      font-size: 1.2em;
+      font-weight: 800;
+    }
+    .summary-total strong {
+      font-family: var(--font-en);
+      font-size: 1.45em;
+      color: var(--accent);
+    }
+
+    /* ---------- 4. معاينة المقصورة الحية (Live Cabin Board) ---------- */
+    .quick-cars-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+    .quick-cars-label {
+      font-size: 0.86em;
+      color: var(--warn);
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .quick-car-chip {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.82em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quick-car-chip:hover,
+    .quick-car-chip.active {
+      background: var(--accent);
+      color: #04211c;
+      border-color: var(--accent);
+    }
+
+    .insp-studio {
+      display: grid;
+      grid-template-columns: 1.1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .insp-studio { grid-template-columns: 1fr; }
+    }
+    .insp-box {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .insp-step-title {
+      font-size: 0.94em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .insp-mods-scroll {
+      display: grid;
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-left: 4px;
+      margin-bottom: 16px;
+    }
+    .insp-mods-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .insp-mods-scroll::-webkit-scrollbar-thumb {
+      background: var(--card-border);
+      border-radius: 10px;
+    }
+    .color-swatches {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .swatch-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .swatch-btn.active {
+      border-color: #fff;
+      transform: scale(1.18);
+    }
+    .live-cabin-stage {
+      position: relative;
+      height: 265px;
+      background: #050912;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .live-cabin-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.35s ease;
+    }
+    .live-cabin-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      transition: background 0.35s ease, opacity 0.35s ease;
+    }
+    .live-cabin-badges {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      z-index: 2;
+    }
+    .live-chip {
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: var(--text);
+      font-size: 0.76em;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    /* ---------- 5. سجل صيانة المركبات (Vehicle History Log) ---------- */
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .history-grid { grid-template-columns: 1fr; }
+    }
+    .plate-search-box {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .plate-input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .plate-input {
+      font-size: 1.15em;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      border: 1.5px solid var(--accent);
+    }
+    .record-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .record-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .egy-plate {
+      display: inline-flex;
+      align-items: center;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 2px solid #0284c7;
+      border-top-width: 6px;
+      border-radius: 6px;
+      padding: 3px 12px;
+      font-weight: 800;
+      font-size: 0.95em;
+      letter-spacing: 1px;
+    }
+    .warranty-pill {
+      font-size: 0.78em;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+    .warranty-pill.valid {
+      background: rgba(37, 211, 102, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+    .warranty-pill.expired {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+      border: 1px solid rgba(251, 113, 133, 0.3);
+    }
+
+    /* ---------- 6. نموذج الحجز المؤكد ---------- */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .booking-summary-banner {
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ---------- بطاقات الضمان والأسئلة الشائعة ---------- */
+    .cards-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+    .info-card .icon {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    .info-card h3 { margin-bottom: 8px; font-size: 1.08em; }
+    .info-card p { color: var(--muted); font-size: 0.9em; }
+
+    .faq-list details {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+    }
+    .faq-list summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .faq-list details p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.93em;
+    }
+
+    /* ---------- وضع الإضاءة الليلية ---------- */
+    body.night::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 18%, rgba(45, 212, 191, 0.2), transparent 62%);
+      pointer-events: none;
+      z-index: 9998;
+      animation: ledPulse 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes ledPulse {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+
+    /* ---------- زر واتساب العائم والإشعارات ---------- */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 999;
+      background: var(--wa);
+      color: #042111;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.92em;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+    }
+    .floating-wa:hover { transform: scale(1.05); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--card-hover);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 13px 20px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-weight: 600;
+      font-size: 0.92em;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ---------- عارض الصور المكبر (Lightbox Modal) ---------- */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(4, 7, 14, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox-modal.open {
+      display: flex;
+    }
+    .lightbox-dialog {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      max-width: 960px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--card-border);
+      gap: 12px;
+    }
+    .lightbox-close {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1em;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .lightbox-img-wrap {
+      background: #03060c;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lightbox-img-wrap img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lightbox-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px;
+      background: #03060c;
+    }
+    @media (max-width: 700px) {
+      .lightbox-compare-grid { grid-template-columns: 1fr; }
+    }
+    .lightbox-compare-box {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    .lightbox-compare-box img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .lightbox-caption {
+      padding: 14px 20px;
+      color: var(--muted);
+      font-size: 0.92em;
+      background: var(--bg);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 20px 60px;
+      border-top: 1px solid var(--card-border);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      section.panel { padding: 20px; }
+      .plate-input-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-badge">⚡</div>
+        <div class="logo-text">
+          <span class="brand-en">Kahraba</span>
+          <span class="brand-ar">كهربا • تقفيل وتحديث السيارات</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#catalog">المنتجات والخدمات</a>
+        <a href="#archive">صور قبل وبعد</a>
+        <a href="#package-builder">حاسبة الباقات</a>
+        <a href="#inspiration">معاينة المقصورة</a>
+        <a href="#vehicle-log">سجل السيارات</a>
+        <a href="#booking">الحجز</a>
+        <a href="#faq">الأسئلة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="currency-btn" class="currency-toggle" title="تبديل العملة بين الجنيه المصري والدولار">
+          <span>💱</span>
+          <span id="currency-label">ج.م (EGP)</span>
+        </button>
+        <a href="#booking" class="whatsapp-btn">احجز الآن</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="القائمة">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="#catalog">المنتجات والخدمات</a>
+      <a href="#archive">صور قبل وبعد (أرشيف الموديلات)</a>
+      <a href="#package-builder">حاسبة الباقات والخصم</a>
+      <a href="#inspiration">معاينة المقصورة الحية</a>
+      <a href="#vehicle-log">سجل صيانة المركبات</a>
+      <a href="#compat">فحص التوافق</a>
+      <a href="#booking">نموذج الحجز المؤكد</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- قسم الواجهة -->
+    <section class="hero">
+      <div class="hero-pill">⚡ معيار التقفيل النظيف <span class="en">OEM+</span> بدون قطع ضفيرة الوكالة</div>
+      <h1>مركز <span class="en">Kahraba</span> — كهربا<br>لتحديث وتقفيل إلكترونيات السيارات</h1>
+      <p>تركيب أنظمة الأمبيانت لايت، الشاشات الذكية، لمبات LED، تعديل الضفائر، وبيع الإكسسوارات الأصلية في السوق المصري بضمان موثق وسجل صيانة برقم لوحة سيارتك.</p>
+      <div class="hero-actions">
+        <a href="#archive" class="primary-btn">📸 شاهد صور السيارات قبل وبعد</a>
+        <a href="#catalog" class="outline-btn">🛒 تصفح منتجات السوق والأسعار</a>
+        <a href="#package-builder" class="outline-btn">🧮 احسب باقتك (خصم 15%)</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>+450</strong>
+          <span>سيارة تم تقفيلها بنجاح</span>
+        </div>
+        <div class="stat-box">
+          <strong>12 شهر</strong>
+          <span>ضمان فعلي على القطع والتركيب</span>
+        </div>
+        <div class="stat-box">
+          <strong>100%</strong>
+          <span>توصيل فيش بدون تجريح أسلاك</span>
+        </div>
+        <div class="stat-box">
+          <strong>15%</strong>
+          <span>خصم تلقائي على الباقات</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. كتالوج المنتجات والخدمات -->
+    <section id="catalog" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>منتجات السوق وخدمات التركيب <span class="tag">Storefront</span></h2>
+          <p class="section-sub">أحدث الأنظمة والقطع المتوفرة بالصور والمواصفات — أضف لحاسبة الباقات للحصول على خصم حتى 15% أو اطلب فوراً.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-tabs" id="catalog-tabs"></div>
+        <input type="text" id="catalog-search" style="max-width: 290px;" placeholder="ابحث عن منتج (سيمفوني، شاشة، LED، OBD)...">
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <!-- 2. أرشيف الموديلات بصور حقيقية متطابقة قبل وبعد -->
+    <section id="archive" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>صور حقيقية لسيارات معدلة (قبل وبعد) <span class="tag">Matched Before & After</span></h2>
+          <p class="section-sub">كل بطاقة تقارن نفس الجزء ونفس الزاوية قبل التعديل وبعد التقفيل — اسحب المؤشر أو اضغط على زر <strong>«جنباً إلى جنب»</strong> لرؤية الصورتين كاملتين.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-tabs" id="archive-tabs"></div>
+        <input type="text" id="archive-search" style="max-width: 290px;" placeholder="ابحث بالموديل (مرسيدس، كورولا، ضفيرة، LED)...">
+      </div>
+
+      <div id="archive-grid" class="archive-grid"></div>
+    </section>
+
+    <!-- 3. حاسبة التكلفة اللحظية ونظام الباقات -->
+    <section id="package-builder" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>حاسبة التكلفة اللحظية والباقات <span class="tag">Bundle & Save</span></h2>
+          <p class="section-sub">اختر أكثر من خدمة أو منتج معاً واحصل على خصم تشجيعي تلقائي (10% لخدمتين • 15% لـ 3 خدمات فأكثر).</p>
+        </div>
+      </div>
+
+      <div class="builder-layout">
+        <div id="builder-checklist" class="builder-checklist"></div>
+
+        <div class="builder-summary-card">
+          <div id="discount-banner" class="discount-banner">
+            💡 اختر خدمتين للحصول على خصم 10% أو 3 خدمات لخصم 15%!
+          </div>
+
+          <div class="summary-line">
+            <span>عدد العناصر المختارة:</span>
+            <strong id="summary-count" class="num">0</strong>
+          </div>
+          <div class="summary-line">
+            <span>المدة التقديرية للتنفيذ:</span>
+            <strong id="summary-time">0 ساعة</strong>
+          </div>
+          <div class="summary-line">
+            <span>المجموع قبل الخصم:</span>
+            <span id="summary-subtotal" class="num">0 ج.م</span>
+          </div>
+          <div class="summary-line discount">
+            <span id="summary-discount-label">الخصم التشجيعي (0%):</span>
+            <span id="summary-discount-val" class="num">- 0 ج.م</span>
+          </div>
+
+          <div class="summary-total">
+            <span>الإجمالي النهائي:</span>
+            <strong id="summary-final">0 ج.م</strong>
+          </div>
+
+          <div style="display: grid; gap: 10px;">
+            <button type="button" id="apply-package-btn" class="primary-btn" style="width: 100%;">
+              ✅ اعتماد الباقة والانتقال للحجز المؤكد
+            </button>
+            <button type="button" id="send-package-wa-btn" class="whatsapp-btn" style="width: 100%;">
+              📲 إرسال عرض الباقة مباشرة على واتساب
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. لوحة إلهام العملاء التفاعلية (مليئة بالماركات والموديلات والإضافات) -->
+    <section id="inspiration" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>معاينة المقصورة الحية وإلهام العملاء <span class="tag">Live Cabin Studio</span></h2>
+          <p class="section-sub">اختر من 10 ماركات وأكثر من 60 موديلاً في السوق المصري، وحدد الإضافات والتعديلات ولون الإضاءة المحيطية لمعاينة سيارتك.</p>
+        </div>
+      </div>
+
+      <!-- شريط الاختيار السريع لأشهر العربيات -->
+      <div class="quick-cars-bar">
+        <span class="quick-cars-label">⚡ اختيار سريع لأشهر الموديلات:</span>
+        <div id="quick-cars-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+
+      <div class="insp-studio">
+        <div class="insp-box">
+          <div class="insp-step-title">1. حدد ماركة وطراز سيارتك (القوائم كاملة ومحدثة)</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+            <div>
+              <label for="insp-brand">الماركة (10 ماركات)</label>
+              <select id="insp-brand"></select>
+            </div>
+            <div>
+              <label for="insp-model">الطراز / الموديل</label>
+              <select id="insp-model"></select>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div class="insp-step-title" style="margin-bottom:0;">2. الإضافات والتعديلات المتاحة للطراز</div>
+            <button type="button" id="insp-select-all-btn" style="background:none; border:none; color:var(--warn); font-size:0.82em; font-weight:700; cursor:pointer;">تحديد باقة كاملة</button>
+          </div>
+          <div id="insp-mods-list" class="insp-mods-scroll"></div>
+
+          <div id="ambient-color-picker">
+            <div class="insp-step-title">3. اختر لون الإضاءة المحيطية (RGB 64-Color)</div>
+            <div class="color-swatches" id="color-swatches"></div>
+          </div>
+        </div>
+
+        <div class="insp-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <strong id="live-preview-title" style="color: var(--accent);">معاينة السيارة والتعديلات الحية</strong>
+            <button type="button" id="night-toggle" class="outline-btn" style="padding: 5px 14px; font-size: 0.82em;">🌙 محاكاة الإضاءة الليلية</button>
+          </div>
+
+          <div class="live-cabin-stage" id="live-cabin-stage"></div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--card); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--card-border);">
+            <div>
+              <div id="insp-selected-count" style="font-size: 0.86em; color: var(--muted);">التحديثات المختارة: 0</div>
+              <strong id="insp-total-price" class="num" style="font-size: 1.25em; color: var(--warn);">0 ج.م</strong>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="insp-apply-booking" class="primary-btn">اعتماد في الحجز</button>
+              <button type="button" id="insp-send-wa" class="whatsapp-btn">واتساب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. نظام سجل صيانة المركبات -->
+    <section id="vehicle-log" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>سجل صيانة المركبات والضمان <span class="tag">Vehicle History Log</span></h2>
+          <p class="section-sub">ابحث برقم لوحة السيارة للتأكد من قطع ورشة كهربا وحالة الضمان، أو سجّل عملية تركيب جديدة.</p>
+        </div>
+      </div>
+
+      <div class="history-grid">
+        <div class="plate-search-box">
+          <h3 style="margin-bottom: 12px; color: var(--accent);">🔍 لوحة التحقق السريع برقم اللوحة</h3>
+          <div class="plate-input-row">
+            <input type="text" id="plate-search-input" class="plate-input" placeholder="اكتب رقم اللوحة (مثال: س أ ر 4582)">
+            <button type="button" id="plate-search-btn" class="primary-btn">بحث</button>
+            <button type="button" id="plate-show-all-btn" class="outline-btn">عرض الكل</button>
+          </div>
+          <div id="plate-results"></div>
+        </div>
+
+        <div class="plate-search-box">
+          <h3 style="margin-bottom: 12px; color: var(--warn);">➕ تسجيل سيارة / صيانة جديدة</h3>
+          <form id="vehicle-log-form" style="display: grid; gap: 12px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div>
+                <label for="log-plate">رقم اللوحة *</label>
+                <input type="text" id="log-plate" required placeholder="مثال: ط ن ط 8421">
+              </div>
+              <div>
+                <label for="log-model">الموديل والسنة *</label>
+                <input type="text" id="log-model" required placeholder="مثال: KIA Cerato 2021">
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div>
+                <label for="log-owner">اسم العميل / الهاتف</label>
+                <input type="text" id="log-owner" placeholder="مثال: أ. محمود - 010xxxxxxx">
+              </div>
+              <div>
+                <label for="log-warranty">مدة الضمان</label>
+                <select id="log-warranty">
+                  <option value="12">12 شهر (ضمان كامل)</option>
+                  <option value="6">6 شهور</option>
+                  <option value="24">24 شهر (باقة VIP)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="log-mods">القطع والتعديلات المنفذة *</label>
+              <input type="text" id="log-mods" required placeholder="مثال: أمبيانت لايت سيمفوني 64 لون + شاشة QLED + عزل ضفيرة">
+            </div>
+            <button type="submit" class="primary-btn" style="width: 100%;">💾 حفظ في سجل الورشة</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. فحص التوافق والضمان -->
+    <section id="compat" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>التوافق الكهربائي مع سيارتك <span class="tag">CAN-Bus Check</span></h2>
+          <p class="section-sub">اختر ماركة وطراز سيارتك لمعرفة بروتوكول التوصيل والقطع المتوافقة بدون التأثير على كمبيوتر السيارة.</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 680px; margin-bottom: 16px;">
+        <div>
+          <label for="compat-brand">ماركة السيارة</label>
+          <select id="compat-brand"></select>
+        </div>
+        <div>
+          <label for="compat-model">الطراز / الموديل</label>
+          <select id="compat-model"></select>
+        </div>
+      </div>
+      <div id="compat-result" style="background: var(--bg); border: 1px solid var(--accent); border-radius: 12px; padding: 18px;">
+        <h3 id="compat-title" style="color: var(--accent); margin-bottom: 10px;"></h3>
+        <ul id="compat-list" style="list-style: none; display: grid; gap: 8px;"></ul>
+      </div>
+    </section>
+
+    <!-- 7. نموذج الحجز المؤكد عبر الواتساب -->
+    <section id="booking" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>نموذج الحجز المؤكد عبر الواتساب <span class="tag">Confirmed Booking</span></h2>
+          <p class="section-sub">اختر ماركة وموديل سيارتك من القوائم الجاهزة والموعد المناسب، وسيتم إرسال ملخص الطلب والباقة والسعر مباشرة إلى واتساب الورشة.</p>
+        </div>
+      </div>
+
+      <div id="booking-package-banner" class="booking-summary-banner">
+        <div>
+          <strong style="color: var(--accent);">📦 الباقة المختارة حالياً:</strong>
+          <span id="booking-package-text" style="color: var(--text);">لم يتم تحديد باقة بعد (يمكنك الاختيار من حاسبة الباقات أو اختيار خدمة بالأسفل)</span>
+        </div>
+        <strong id="booking-package-price" class="num" style="color: var(--warn); font-size: 1.15em;"></strong>
+      </div>
+
+      <form id="booking-form">
+        <div class="booking-grid">
+          <div>
+            <label for="booking-brand">ماركة السيارة</label>
+            <select id="booking-brand"></select>
+          </div>
+          <div>
+            <label for="booking-model">الموديل / الطراز</label>
+            <select id="booking-model"></select>
+          </div>
+          <div>
+            <label for="car-year">سنة الصنع</label>
+            <select id="car-year"></select>
+          </div>
+          <div>
+            <label for="car-plate">رقم اللوحة (لتسجيل الضمان)</label>
+            <input type="text" id="car-plate" placeholder="مثال: س أ ر 4582">
+          </div>
+          <div>
+            <label for="service">الخدمة أو الباقة المطلوبة</label>
+            <select id="service">
+              <option value="باقة مخصصة من حاسبة الباقات">باقة مخصصة من حاسبة الباقات</option>
+              <option value="تركيب طقم أمبيانت لايت سيمفوني 64 لون">تركيب طقم أمبيانت لايت سيمفوني 64 لون</option>
+              <option value="تركيب فتحات تكييف تيربين مضيئة">تركيب فتحات تكييف تيربين مضيئة</option>
+              <option value="تركيب شاشة أندرويد QLED / Apple CarPlay">تركيب شاشة أندرويد QLED / Apple CarPlay</option>
+              <option value="تركيب شاشة عريضة OEM+ 12.3 بوصة">تركيب شاشة عريضة OEM+ 12.3 بوصة</option>
+              <option value="طقم لمبات LED أمامي Nighteye CAN-Bus">طقم لمبات LED أمامي Nighteye CAN-Bus</option>
+              <option value="تركيب كاميرا خلفية ليلية AHD 1080p">تركيب كاميرا خلفية ليلية AHD 1080p</option>
+              <option value="تركيب وحدة رفع زجاج وضم مرايات أوتوماتيك">تركيب وحدة رفع زجاج وضم مرايات أوتوماتيك</option>
+              <option value="إصلاح وعزل ضفيرة السيارة بشريط Tesa">إصلاح وعزل ضفيرة السيارة بشريط Tesa</option>
+              <option value="شحن قطع وإكسسوارات للمحافظات">شحن قطع وإكسسوارات للمحافظات</option>
+            </select>
+          </div>
+          <div>
+            <label for="booking-mode">طريقة التنفيذ</label>
+            <select id="booking-mode">
+              <option value="تركيب داخل الورشة">تركيب داخل الورشة (بموعد مؤكد)</option>
+              <option value="شحن لباب البيت (محافظات)">شحن قطع لباب البيت (جميع المحافظات)</option>
+            </select>
+          </div>
+          <div>
+            <label for="day">اليوم المفضل</label>
+            <select id="day">
+              <option value="السبت">السبت</option>
+              <option value="الأحد">الأحد</option>
+              <option value="الاثنين">الاثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+            </select>
+          </div>
+          <div>
+            <label for="time">الموعد المناسب</label>
+            <select id="time">
+              <option value="11:00 صباحاً">11:00 صباحاً</option>
+              <option value="1:00 ظهراً">1:00 ظهراً</option>
+              <option value="3:00 عصراً">3:00 عصراً</option>
+              <option value="5:00 مساءً">5:00 مساءً</option>
+              <option value="7:00 مساءً">7:00 مساءً</option>
+              <option value="9:00 مساءً">9:00 مساءً</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label for="booking-notes">ملاحظات إضافية (اختياري)</label>
+          <input type="text" id="booking-notes" placeholder="اكتب أي تفاصيل إضافية عن حالة العربية أو التعديلات المطلوبة...">
+        </div>
+
+        <button type="submit" class="whatsapp-btn" style="width: 100%; margin-top: 20px; padding: 14px; font-size: 1.05em;">
+          📲 تأكيد الحجز وإرسال التفاصيل كاملة عبر الواتساب
+        </button>
+      </form>
+    </section>
+
+    <!-- 8. بطاقات الضمان والهوية الفنية -->
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>لماذا يثق أصحاب السيارات في <span class="en" style="color: var(--accent);">Kahraba</span>؟</h2>
+          <p class="section-sub">معايير تقفيل احترافية تحافظ على ضفيرة الوكالة وضمان سيارتك.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="icon">🔌</div>
+          <h3>فيش <span class="en">Plug & Play</span></h3>
+          <p>توصيل مباشر على فيش الوكالة بدون قطع أو تجريح أي سلك أصلي في السيارة.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🛡️</div>
+          <h3>ضمان موثق 12 شهر</h3>
+          <p>ضمان فعلي على القطع والتركيب مسجل برقم لوحة سيارتك في قاعدة بيانات الورشة.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🧵</div>
+          <h3>عزل حراري وشريط <span class="en">Tesa</span></h3>
+          <p>تغليف جميع الضفائر بشريط قماش ألماني الأصلي لمنع أي أصوات أو تلامس مستقبلي.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🚚</div>
+          <h3>تركيب أو شحن سريع</h3>
+          <p>إمكانية التركيب بالورشة بموعد محدد أو شحن القطع مجهزة بالكامل لأي محافظة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. الأسئلة الشائعة والتواصل -->
+    <section id="faq" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>الأسئلة الشائعة والتواصل</h2>
+          <p class="section-sub">إجابات واضحة على أكثر الأسئلة تكراراً من عملائنا.</p>
+        </div>
+      </div>
+
+      <div class="faq-list" style="margin-bottom: 24px;">
+        <details>
+          <summary>هل تركيب الأمبيانت لايت أو الشاشة يخرج السيارة من ضمان التوكيل؟</summary>
+          <p>لا، لأننا نستخدم وصلات Plug & Play ومصادر طاقة مستقلة بفيوز حماية بدون أي قطع في ضفيرة السيارة الأصلية، ويمكن فكها في أي وقت.</p>
+        </details>
+        <details>
+          <summary>كيف أستفيد من خصم الباقات (10% و 15%)؟</summary>
+          <p>بمجرد اختيار خدمتين أو منتجين في قسم "حاسبة الباقات" يطبق الموقع خصم 10% تلقائياً، وعند اختيار 3 عناصر أو أكثر يرتفع الخصم إلى 15%.</p>
+        </details>
+        <details>
+          <summary>كيف أتحقق من ضمان القطع التي قمت بتركيبها سابقاً؟</summary>
+          <p>ادخل رقم لوحة سيارتك في قسم "سجل صيانة المركبات" بالأعلى ليظهر لك تاريخ التركيب والقطع وحالة الضمان فوراً.</p>
+        </details>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="icon">📍</div>
+          <h3>مقر الورشة</h3>
+          <p>طنطا / القاهرة — متاح التركيب بالموعد أو الشحن لجميع المحافظات</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">⏰</div>
+          <h3>مواعيد العمل</h3>
+          <p>يومياً من 11:00 صباحاً حتى 10:00 مساءً (ما عدا الجمعة)</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">💬</div>
+          <h3>الحجز والاستفسار</h3>
+          <p>تواصل مباشر عبر الواتساب لتأكيد الموعد وتوافر القطع لموديل سيارتك</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong class="en" style="color: var(--accent);">Kahraba</strong> | كهربا لتحديث وتقفيل إلكترونيات السيارات © 2026</p>
+    </div>
+  </footer>
+
+  <a href="#booking" class="floating-wa">
+    <span>💬</span>
+    <span>واتساب كهربا</span>
+  </a>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- نافذة تكبير الصور والمقارنة الحقيقية (Lightbox Modal) -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <strong id="lightbox-title" style="color: var(--accent); font-size: 1.05em;">معاينة الصورة الحقيقية</strong>
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="lightbox-body"></div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // إعدادات عامة وتحويل العملة (EGP / USD)
+    // =========================================================
+    const WORKSHOP_WA_NUMBER = ''; // ضع رقم الواتساب بصيغة دولية مثل 2010XXXXXXXX
+    const USD_TO_EGP = 50;
+    let currentCurrency = 'EGP';
+
+    // نظام جلب الصور الحقيقية 100% من واجهة Wikipedia REST API مع التخزين المؤقت
+    const wikiUrlCache = new Map();
+    const WIKI_CACHE_PREFIX = 'kahraba_wiki_img_v2_';
+
+    function makeCarFallbackSvg(label = 'Kahraba OEM+') {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'>
+          <defs>
+            <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+              <stop offset='0%' stop-color='#09101f'/>
+              <stop offset='100%' stop-color='#13223f'/>
+            </linearGradient>
+          </defs>
+          <rect width='800' height='450' fill='url(#g)'/>
+          <path d='M130 285 Q220 205 340 198 L490 198 Q595 205 675 275 L685 305 L115 305 Z' fill='none' stroke='#2dd4bf' stroke-width='4'/>
+          <circle cx='235' cy='308' r='36' fill='#070b14' stroke='#2dd4bf' stroke-width='4'/>
+          <circle cx='575' cy='308' r='36' fill='#070b14' stroke='#2dd4bf' stroke-width='4'/>
+          <text x='400' y='130' fill='#f1f5f9' font-size='26' font-weight='bold' font-family='sans-serif' text-anchor='middle'>${label}</text>
+          <text x='400' y='385' fill='#94a3b8' font-size='18' font-family='sans-serif' text-anchor='middle'>Kahraba Automotive OEM+</text>
+        </svg>`
+      );
+    }
+
+    const FALLBACK_IMG = makeCarFallbackSvg('Kahraba OEM+');
+
+    async function fetchWikiArticleImage(articleTitle) {
+      if (!articleTitle) return null;
+      if (wikiUrlCache.has(articleTitle)) return wikiUrlCache.get(articleTitle);
+
+      try {
+        const stored = sessionStorage.getItem(WIKI_CACHE_PREFIX + articleTitle);
+        if (stored) {
+          wikiUrlCache.set(articleTitle, stored);
+          return stored;
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(articleTitle)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        let imgUrl = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || null;
+        if (imgUrl) {
+          imgUrl = imgUrl.replace(/\/\d+px-/, '/800px-');
+          wikiUrlCache.set(articleTitle, imgUrl);
+          try { sessionStorage.setItem(WIKI_CACHE_PREFIX + articleTitle, imgUrl); } catch (e) {}
+        }
+        return imgUrl;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function resolveWikiPhoto(wikiKeys, fallbackLabel = 'Kahraba OEM+') {
+      const keys = Array.isArray(wikiKeys) ? wikiKeys : [wikiKeys];
+      for (const key of keys) {
+        const url = await fetchWikiArticleImage(key);
+        if (url) return url;
+      }
+      return makeCarFallbackSvg(fallbackLabel);
+    }
+
+    function hydrateWikiImages(root = document) {
+      root.querySelectorAll('img[data-wiki]').forEach(async img => {
+        const raw = img.getAttribute('data-wiki');
+        const label = img.getAttribute('alt') || 'Kahraba OEM+';
+        const fallback = makeCarFallbackSvg(label);
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = fallback;
+          img.classList.add('loaded');
+        };
+        const keys = raw.split('|').map(s => s.trim()).filter(Boolean);
+        const url = await resolveWikiPhoto(keys, label);
+        img.onload = () => img.classList.add('loaded');
+        img.src = url;
+      });
+    }
+
+    // التحكم في نافذة تكبير الصور (Lightbox)
+    const lightboxModal = document.getElementById('lightbox-modal');
+    async function openSingleLightbox(wikiKeys, title, caption) {
+      document.getElementById('lightbox-title').textContent = title;
+      const src = await resolveWikiPhoto(wikiKeys, title);
+      document.getElementById('lightbox-body').innerHTML = `
+        <div class="lightbox-img-wrap">
+          <img src="${src}" alt="${title}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+        </div>
+      `;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lightboxModal.classList.add('open');
+    }
+
+    async function openCompareLightbox(beforeWiki, afterWiki, title, caption) {
+      document.getElementById('lightbox-title').textContent = `مقارنة قبل وبعد: ${title}`;
+      const [beforeSrc, afterSrc] = await Promise.all([
+        resolveWikiPhoto(beforeWiki, 'قبل التعديل'),
+        resolveWikiPhoto(afterWiki, title)
+      ]);
+      document.getElementById('lightbox-body').innerHTML = `
+        <div class="lightbox-compare-grid">
+          <div class="lightbox-compare-box">
+            <img src="${beforeSrc}" alt="قبل التعديل" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+            <div class="ba-split-tag" style="color:#cbd5e1; border:1px solid var(--card-border);">قبل التعديل (حالة الفابريكا)</div>
+          </div>
+          <div class="lightbox-compare-box">
+            <img src="${afterSrc}" alt="بعد التعديل" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+            <div class="ba-split-tag" style="color:var(--accent); border:1px solid var(--accent);">✨ بعد تقفيل Kahraba OEM+</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lightboxModal.classList.add('open');
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightboxModal.classList.remove('open');
+    });
+    lightboxModal.addEventListener('click', e => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove('open');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightboxModal.classList.remove('open');
+    });
+
+    function formatPrice(priceEgp) {
+      if (currentCurrency === 'EGP') {
+        return Math.round(priceEgp).toLocaleString('en-US') + ' ج.م';
+      }
+      const usd = (priceEgp / USD_TO_EGP).toFixed(0);
+      return '$' + usd;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // =========================================================
+    // 1. منتجات السوق المصري وخدمات التركيب (Storefront)
+    // =========================================================
+    const catalogItems = [
+      {
+        id: 'amb-symphony',
+        category: 'إضاءة وأمبيانت لايت',
+        brandBadge: 'Symphony 18-in-1',
+        wiki: 'Mercedes-Benz_E-Class_(W213)|Mercedes-Benz_C-Class_(W205)',
+        title: 'طقم أمبيانت لايت سيمفوني 64 لون (أكريليك للأبواب والتابلوه)',
+        desc: 'طقم 18 قطعة أكريليك فائق النحافة يركب داخل فواصل الأبواب والتابلوه ومقابض الأبواب بتوزيع ضوء متجانس مثل سيارات مرسيدس الحديثة.',
+        priceEgp: 4200,
+        hours: 3,
+        warranty: 'ضمان 12 شهر',
+        stock: 'متاح تركيب وشحن'
+      },
+      {
+        id: 'turbine-vents',
+        category: 'إضاءة وأمبيانت لايت',
+        brandBadge: 'Turbine 64-Color',
+        wiki: 'Mercedes-Benz_A-Class_(W177)|Mercedes-Benz_CLA',
+        title: 'فتحات تكييف تيربين مضيئة وإضاءة كونسول وحامل أكواب (64 لون)',
+        desc: 'تحديث الإضاءة المحيطية لفتحات التكييف والكونسول الوسطي وحامل الأكواب متزامنة مع نظام الأمبيانت لايت بدون أي أسلاك ظاهرة.',
+        priceEgp: 3800,
+        hours: 2,
+        warranty: 'ضمان 12 شهر',
+        stock: 'متاح بالورشة'
+      },
+      {
+        id: 'screen-qled',
+        category: 'شاشات ومالتيميديا',
+        brandBadge: 'Teyes / TS10 QLED',
+        wiki: 'CarPlay|Android_Auto',
+        title: 'شاشة أندرويد 10 بوصة QLED + Apple CarPlay لاسلكي',
+        desc: 'معالج ثماني النواة، رام 4 جيجا وذاكرة 64 جيجا، دعم Apple CarPlay و Android Auto لاسلكي مع فريم فابريكا مخصص لسيارتك.',
+        priceEgp: 6500,
+        hours: 2,
+        warranty: 'ضمان 12 شهر',
+        stock: 'متاح تركيب وشحن'
+      },
+      {
+        id: 'screen-oem-wide',
+        category: 'شاشات ومالتيميديا',
+        brandBadge: 'OEM+ Wide Cockpit',
+        wiki: 'BMW_3_Series_(G20)|Mercedes-Benz_C-Class',
+        title: 'شاشة عريضة مرسيدس / BMW OEM+ مقاس 12.3 بوصة',
+        desc: 'ترقية الشاشة الأصلية مع الحفاظ الكامل على نظام iDrive / NTG الأصلي وإضافة نظام أندرويد متكامل وخرائط GPS.',
+        priceEgp: 12500,
+        hours: 3,
+        warranty: 'ضمان 12 شهر',
+        stock: 'متاح بالورشة'
+      },
+      {
+        id: 'led-nighteye',
+        category: 'إضاءة وأمبيانت لايت',
+        brandBadge: 'Nighteye / CSP 6000K',
+        wiki: 'Headlamp|Automotive_lighting',
+        title: 'طقم عدسات ولمبات LED أمامي عالي الإضاءة (CAN-Bus)',
+        desc: 'إضاءة بيضاء نقية 6000K بمروحة تبريد مزدوجة ومقاومة أخطاء الطبلون للسيارات الحديثة (متوفر H4 / H7 / H11 / 9005).',
+        priceEgp: 1550,
+        hours: 0.5,
+        warranty: 'ضمان 12 شهر',
+        stock: 'شحن فوري'
+      },
+      {
+        id: 'cam-ahd',
+        category: 'شاشات ومالتيميديا',
+        brandBadge: 'Sony Lens AHD',
+        wiki: 'Backup_camera|Parking_sensor',
+        title: 'كاميرا خلفية ليلية AHD 1080p عدسة زجاجية 170°',
+        desc: 'رؤية ليلية فائقة الوضوح مقاومة للماء مع خطوط توجيه ديناميكية تتحرك مع الطارة وتظهر مباشرة على الشاشة عند الرجوع للخلف.',
+        priceEgp: 1350,
+        hours: 1.5,
+        warranty: 'ضمان 12 شهر',
+        stock: 'متاح تركيب وشحن'
+      },
+      {
+        id: 'auto-window',
+        category: 'ضفائر وكهرباء',
+        brandBadge: 'Plug & Play OBD',
+        wiki: 'Power_window|Kia_Forte',
+        title: 'وحدة رفع زجاج وضم مرايات أوتوماتيك بالريموت',
+        desc: 'تركيب فيشة في فيشة على وحدة مفاتيح الباب بدون قطع أي سلك لرفع الزجاج الأربعة وضم المرايات تلقائياً عند قفل السيارة.',
+        priceEgp: 1300,
+        hours: 1,
+        warranty: 'ضمان 12 شهر',
+        stock: 'متاح تركيب وشحن'
+      },
+      {
+        id: 'harness-tesa',
+        category: 'ضفائر وكهرباء',
+        brandBadge: 'ISO + Tesa Germany',
+        wiki: 'Cable_harness|ISO_10487',
+        title: 'إصلاح وعزل ضفيرة السيارة الكامل بفيش ISO وشريط Tesa',
+        desc: 'استبدال الأسلاك المقطوعة بفيش ISO أصلية وعزل كامل بشريط القماش الألماني Tesa لمنع الماس الكهربائي أو أصوات الطبلون.',
+        priceEgp: 2200,
+        hours: 3.5,
+        warranty: 'ضمان 12 شهر',
+        stock: 'خدمة ورشة'
+      },
+      {
+        id: 'obd-elm327',
+        category: 'إكسسوارات وقطع للبيع',
+        brandBadge: 'ELM327 V1.5',
+        wiki: 'On-board_diagnostics|ELM327',
+        title: 'جهاز فحص أعطال السيارة الذكي ELM327 OBD2 (بلوتوث)',
+        desc: 'يعمل على الأندرويد والآيفون لقراءة ومسح لمبة الأعطال (Check Engine) ومراقبة حرارة المحرك وشحن الدينامو لحظياً.',
+        priceEgp: 650,
+        hours: 0,
+        warranty: 'ضمان 6 شهور',
+        stock: 'بيع مباشر / شحن'
+      }
+    ];
+
+    let activeCatalogCat = 'الكل';
+    let catalogSearchQuery = '';
+    const selectedBundleIds = new Set(['amb-symphony', 'cam-ahd']);
+
+    function renderCatalogTabs() {
+      const categories = ['الكل', 'إضاءة وأمبيانت لايت', 'شاشات ومالتيميديا', 'ضفائر وكهرباء', 'إكسسوارات وقطع للبيع'];
+      const container = document.getElementById('catalog-tabs');
+      container.innerHTML = categories.map(cat => {
+        const active = activeCatalogCat === cat ? 'active' : '';
+        return `<button type="button" class="filter-tab ${active}" data-cat="${cat}">${cat}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCatalogCat = btn.getAttribute('data-cat');
+          renderCatalogTabs();
+          renderCatalogGrid();
+        });
+      });
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalog-grid');
+      const q = catalogSearchQuery.trim().toLowerCase();
+      const filtered = catalogItems.filter(item => {
+        const matchCat = activeCatalogCat === 'الكل' || item.category === activeCatalogCat;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.brandBadge.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--muted);">لا توجد منتجات مطابقة لبحثك حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const inBundle = selectedBundleIds.has(item.id);
+        return `
+          <article class="product-card ${inBundle ? 'in-bundle' : ''}">
+            <div class="product-media">
+              <img src="${FALLBACK_IMG}" data-wiki="${item.wiki}" alt="${item.title}" loading="lazy" data-zoom-id="${item.id}">
+              <div class="product-media-overlay"></div>
+              <div class="product-top-badges">
+                <span class="badge-stock">● ${item.stock}</span>
+                <span class="badge-brand-pill">${item.brandBadge}</span>
+              </div>
+              <button type="button" class="zoom-photo-btn" data-zoom-id="${item.id}">🔍 تكبير الصورة</button>
+              <div class="product-bottom-meta">
+                <span>🛡️ ${item.warranty}</span>
+                <span>${item.category}</span>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              <div class="product-price-row">
+                <span class="product-price">${formatPrice(item.priceEgp)}</span>
+                <span class="product-time">${item.hours > 0 ? '⏱️ ' + item.hours + ' ساعة' : '📦 جاهز للتسليم'}</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn-add-bundle ${inBundle ? 'added' : ''}" data-bundle-id="${item.id}">
+                  ${inBundle ? '✓ مضاف في الباقة' : '+ أضف لحاسبة الباقات'}
+                </button>
+                <button type="button" class="btn-wa-mini" data-direct-wa="${item.id}">
+                  واتساب
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      hydrateWikiImages(grid);
+
+      grid.querySelectorAll('[data-zoom-id]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.getAttribute('data-zoom-id');
+          const item = catalogItems.find(i => i.id === id);
+          if (item) openSingleLightbox(item.wiki.split('|'), item.title, `${item.desc} — السعر: ${formatPrice(item.priceEgp)}`);
+        });
+      });
+
+      grid.querySelectorAll('.btn-add-bundle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-bundle-id');
+          if (selectedBundleIds.has(id)) {
+            selectedBundleIds.delete(id);
+            showToast('تمت إزالة العنصر من الباقة');
+          } else {
+            selectedBundleIds.add(id);
+            showToast('✅ تمت الإضافة لحاسبة الباقات وحساب الخصم');
+          }
+          renderCatalogGrid();
+          renderPackageBuilder();
+        });
+      });
+
+      grid.querySelectorAll('.btn-wa-mini').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-direct-wa');
+          const item = catalogItems.find(i => i.id === id);
+          if (!item) return;
+          const msg = `مرحباً مركز Kahraba (كهربا) ⚡\nأرغب في الاستفسار / طلب:\n- ${item.title}\n- السعر المعروض: ${formatPrice(item.priceEgp)}`;
+          openWhatsAppWithText(msg);
+        });
+      });
+    }
+
+    document.getElementById('catalog-search').addEventListener('input', e => {
+      catalogSearchQuery = e.target.value;
+      renderCatalogGrid();
+    });
+
+    // =========================================================
+    // 2. أرشيف الموديلات بصور حقيقية متطابقة قبل وبعد (Matched Pairs)
+    // =========================================================
+    const archiveProjects = [
+      {
+        id: 'arc-merc',
+        brand: 'مرسيدس',
+        brandKey: 'مرسيدس (Mercedes-Benz)',
+        modelKey: 'C-Class (W204 / W205)',
+        model: 'Mercedes C-Class (تحديث الواجهة والإضاءة من W204 إلى W205)',
+        year: '2021',
+        beforeWiki: 'Mercedes-Benz_C-Class_(W204)|Mercedes-Benz_C-Class',
+        afterWiki: 'Mercedes-Benz_C-Class_(W205)|Mercedes-Benz_C-Class',
+        glowColor: 'rgba(45, 212, 191, 0.22)',
+        duration: '4 ساعات',
+        costEgp: 13500,
+        notes: 'تحديث Mercedes C-Class بتركيب أمبيانت لايت سيمفوني 64 لون، فتحات تكييف تيربين مضيئة، وشاشة عريضة 12.3 بوصة بنظام CarPlay لاسلكي.',
+        mods: ['أمبيانت سيمفوني 64 لون', 'شاشة عريضة 12.3 بوصة', 'فيش Plug & Play']
+      },
+      {
+        id: 'arc-bmw',
+        brand: 'BMW',
+        brandKey: 'بي إم دبليو (BMW)',
+        modelKey: '3 Series (F30 / G20)',
+        model: 'BMW 3 Series (تحديث المقصورة والإضاءة المحيطية F30 → G20)',
+        year: '2020',
+        beforeWiki: 'BMW_3_Series_(F30)|BMW_3_Series',
+        afterWiki: 'BMW_3_Series_(G20)|BMW_3_Series',
+        glowColor: 'rgba(59, 130, 246, 0.24)',
+        duration: '3.5 ساعات',
+        costEgp: 11800,
+        notes: 'تركيب إضاءة محيطية مدمجة مع قائمة iDrive الأصلية وترقية الشاشة إلى شاشة لمس عريضة QLED مع كاميرا خلفية ديناميكية.',
+        mods: ['تحكم iDrive الأصلي', 'شاشة عريضة QLED', 'كاميرا ديناميكية']
+      },
+      {
+        id: 'arc-corolla',
+        brand: 'تويوتا / نيسان',
+        brandKey: 'تويوتا (Toyota)',
+        modelKey: 'Corolla (2014 - 2024)',
+        model: 'Toyota Corolla (تحديث الإضاءة الأمامية والشاشة الذكية)',
+        year: '2022',
+        beforeWiki: 'Toyota_Corolla_(E170)|Toyota_Corolla',
+        afterWiki: 'Toyota_Corolla_(E210)|Toyota_Corolla',
+        glowColor: 'rgba(45, 212, 191, 0.18)',
+        duration: '3 ساعات',
+        costEgp: 9800,
+        notes: 'استبدال كاسيت الوكالة بشاشة 10 بوصة QLED تدعم Apple CarPlay مع طقم عدسات LED أمامي 6000K وأمبيانت لايت مخفي.',
+        mods: ['شاشة Apple CarPlay', 'لمبات LED 6000K', 'ربط أزرار الطارة']
+      },
+      {
+        id: 'arc-cerato',
+        brand: 'كيا / هيونداي',
+        brandKey: 'كيا (KIA)',
+        modelKey: 'Cerato K3 / Grand Cerato',
+        model: 'KIA Cerato K3 (باقة الإضاءة الشاملة ووحدة رفع الزجاج)',
+        year: '2021',
+        beforeWiki: 'Kia_Forte|Kia_Cerato',
+        afterWiki: 'Kia_K3|Kia_Forte',
+        glowColor: 'rgba(56, 189, 248, 0.22)',
+        duration: '3 ساعات',
+        costEgp: 7200,
+        notes: 'تركيب طقم أمبيانت لايت سيمفوني 64 لون، لمبات LED أمامي Nighteye CAN-Bus، ووحدة رفع زجاج وضم مرايات أوتوماتيك بالريموت.',
+        mods: ['أمبيانت 64 لون', 'لمبات LED 6000K', 'وحدة رفع زجاج']
+      },
+      {
+        id: 'arc-mg',
+        brand: 'سيارات صينية',
+        brandKey: 'سيارات صينية (MG / Chery / BYD / Geely)',
+        modelKey: 'MG 5 / MG 6 / MG ZS / RX5',
+        model: 'MG 6 Trophy (تحديث الإضاءة الداخلية والضفيرة CAN-Bus)',
+        year: '2022',
+        beforeWiki: 'MG_6|MG_5',
+        afterWiki: 'MG_6|MG_ZS',
+        glowColor: 'rgba(168, 85, 247, 0.25)',
+        duration: '3 ساعات',
+        costEgp: 4800,
+        notes: 'تركيب أمبيانت لايت 18 قطعة متزامن مع الموسيقى مع منظم جهد DC-DC وعزل حراري كامل بشريط Tesa الألماني بدون أي أخطاء طبلون.',
+        mods: ['أمبيانت CAN-Bus', 'عزل ضفيرة Tesa', 'ضمان 12 شهر']
+      },
+      {
+        id: 'arc-lanos',
+        brand: 'دايو وكلاسيك',
+        brandKey: 'دايو وكلاسيك (Daewoo / Fiat / Renault)',
+        modelKey: 'Daewoo Lanos 1 & 2',
+        model: 'Daewoo Lanos (إعادة تقفيل الضفيرة وتحديث الإضاءة والشاشة)',
+        year: '2008',
+        beforeWiki: 'Daewoo_Lanos|Daewoo_Nubira',
+        afterWiki: 'Daewoo_Lanos|Daewoo_Nubira',
+        glowColor: 'rgba(251, 191, 36, 0.22)',
+        duration: '4 ساعات',
+        costEgp: 5800,
+        notes: 'إعادة تقفيل وعزل ضفيرة الطبلون بفيش ISO قياسية وشريط Tesa الألماني مع تركيب شاشة 9 بوصة وإضاءة داخلية هادئة وتقوية كتاوت النور.',
+        mods: ['تقفيل ضفيرة ISO', 'شاشة أندرويد 9 بوصة', 'تقوية كتاوت النور']
+      }
+    ];
+
+    let arcBrandFilter = 'الكل';
+    let arcSearchQuery = '';
+    const arcSliderPos = {};
+    const arcViewMode = {}; // 'slider' | 'split'
+
+    function renderArchiveTabs() {
+      const brands = ['الكل', 'مرسيدس', 'BMW', 'تويوتا / نيسان', 'كيا / هيونداي', 'سيارات صينية', 'دايو وكلاسيك'];
+      const box = document.getElementById('archive-tabs');
+      box.innerHTML = brands.map(b => {
+        const active = arcBrandFilter === b ? 'active' : '';
+        return `<button type="button" class="filter-tab ${active}" data-brand="${b}">${b}</button>`;
+      }).join('');
+
+      box.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          arcBrandFilter = btn.getAttribute('data-brand');
+          renderArchiveTabs();
+          renderArchiveGrid();
+        });
+      });
+    }
+
+    function renderArchiveGrid() {
+      const grid = document.getElementById('archive-grid');
+      const q = arcSearchQuery.trim().toLowerCase();
+      const filtered = archiveProjects.filter(p => {
+        const mBrand = arcBrandFilter === 'الكل' || p.brand === arcBrandFilter;
+        const mSearch = !q || p.model.toLowerCase().includes(q) || p.notes.toLowerCase().includes(q) || p.mods.some(m => m.toLowerCase().includes(q));
+        return mBrand && mSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--muted);">لا توجد مشاريع مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const pos = arcSliderPos[p.id] ?? 50;
+        const mode = arcViewMode[p.id] || 'slider';
+
+        const mediaHtml = mode === 'split'
+          ? `
+            <div class="ba-split-grid">
+              <div class="ba-split-pane">
+                <img class="ba-before-img" src="${FALLBACK_IMG}" data-wiki="${p.beforeWiki}" alt="قبل التعديل - ${p.model}" loading="lazy">
+                <span class="ba-split-tag" style="color:#cbd5e1;">قبل التعديل</span>
+              </div>
+              <div class="ba-split-pane">
+                <img class="ba-after-img" src="${FALLBACK_IMG}" data-wiki="${p.afterWiki}" alt="بعد التعديل - ${p.model}" loading="lazy">
+                <div class="ba-ambient-tint" style="background: radial-gradient(circle at 50% 60%, ${p.glowColor}, transparent 75%);"></div>
+                <span class="ba-split-tag" style="color:var(--accent);">✨ بعد التعديل</span>
+              </div>
+            </div>
+          `
+          : `
+            <div class="ba-stage" id="stage-${p.id}">
+              <!-- طبقة بعد التقفيل (تظهر في النصف الأيمن) -->
+              <div class="ba-layer">
+                <img class="ba-after-img" src="${FALLBACK_IMG}" data-wiki="${p.afterWiki}" alt="بعد التعديل - ${p.model}" loading="lazy">
+                <div class="ba-ambient-tint" style="background: radial-gradient(circle at 50% 60%, ${p.glowColor}, transparent 75%);"></div>
+              </div>
+              <!-- طبقة قبل التعديل (مقصوصة من 0 إلى pos% لتطابق موقع السلايدر تماماً) -->
+              <div class="ba-before-clip" id="clip-${p.id}" style="clip-path: inset(0 ${100 - pos}% 0 0);">
+                <img class="ba-before-img" src="${FALLBACK_IMG}" data-wiki="${p.beforeWiki}" alt="قبل التعديل - ${p.model}" loading="lazy">
+              </div>
+              <div class="ba-divider" id="div-${p.id}" style="left: ${pos}%;">
+                <div class="ba-handle">⇄</div>
+              </div>
+              <span class="ba-label-after">✨ بعد تقفيل Kahraba</span>
+              <span class="ba-label-before">قبل التعديل</span>
+              <span class="ba-hint-pill">اسحب يمين ويسار للمقارنة</span>
+              <input type="range" class="ba-range" min="5" max="95" value="${pos}" data-slider-id="${p.id}" aria-label="مقارنة قبل وبعد">
+            </div>
+          `;
+
+        return `
+          <article class="archive-card">
+            ${mediaHtml}
+            <div class="archive-body">
+              <div class="archive-header-row">
+                <h3 style="font-size:1.04em;">${p.model}</h3>
+                <span class="archive-year">${p.year}</span>
+              </div>
+              <p class="archive-notes">${p.notes}</p>
+              <div class="mod-tags">${p.mods.map(m => `<span class="mod-tag">✓ ${m}</span>`).join('')}</div>
+              <div class="archive-meta">
+                <span>⏱️ ${p.duration}</span>
+                <span>التكلفة: <strong>${formatPrice(p.costEgp)}</strong></span>
+              </div>
+              <div class="archive-card-actions">
+                <button type="button" class="outline-btn" style="border-radius:10px; padding:8px 12px; font-size:0.86em;" data-arc-book="${p.id}">
+                  احجز نفس التعديل
+                </button>
+                <button type="button" class="btn-add-bundle" style="border-radius:10px; font-size:0.82em;" data-arc-mode="${p.id}" title="تبديل طريقة العرض">
+                  ${mode === 'split' ? '⇄ سلايدر' : '◫ جنباً لجنب'}
+                </button>
+                <button type="button" class="btn-add-bundle" style="border-radius:10px; font-size:0.82em;" data-arc-zoom="${p.id}" title="تكبير الصورتين">
+                  🔍
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      hydrateWikiImages(grid);
+
+      grid.querySelectorAll('.ba-range').forEach(slider => {
+        slider.addEventListener('input', e => {
+          const id = slider.getAttribute('data-slider-id');
+          const val = Number(e.target.value);
+          arcSliderPos[id] = val;
+          const clipEl = document.getElementById(`clip-${id}`);
+          const divEl = document.getElementById(`div-${id}`);
+          if (clipEl) clipEl.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+          if (divEl) divEl.style.left = `${val}%`;
+        });
+      });
+
+      grid.querySelectorAll('[data-arc-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-arc-mode');
+          arcViewMode[id] = (arcViewMode[id] || 'slider') === 'slider' ? 'split' : 'slider';
+          renderArchiveGrid();
+        });
+      });
+
+      grid.querySelectorAll('[data-arc-zoom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-arc-zoom');
+          const proj = archiveProjects.find(x => x.id === id);
+          if (proj) openCompareLightbox(proj.beforeWiki.split('|'), proj.afterWiki.split('|'), proj.model, proj.notes);
+        });
+      });
+
+      grid.querySelectorAll('[data-arc-book]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-arc-book');
+          const proj = archiveProjects.find(x => x.id === id);
+          if (!proj) return;
+          setBookingBrandAndModel(proj.brandKey, proj.modelKey);
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+          showToast('✅ تم نقل بيانات الموديل لنموذج الحجز');
+        });
+      });
+    }
+
+    document.getElementById('archive-search').addEventListener('input', e => {
+      arcSearchQuery = e.target.value;
+      renderArchiveGrid();
+    });
+
+    // =========================================================
+    // 3. حاسبة التكلفة اللحظية والباقات (Package Builder)
+    // =========================================================
+    function calculateBundleStats() {
+      const items = catalogItems.filter(i => selectedBundleIds.has(i.id));
+      const count = items.length;
+      const subtotalEgp = items.reduce((s, i) => s + i.priceEgp, 0);
+      const totalHours = items.reduce((s, i) => s + i.hours, 0);
+
+      let discountRate = 0;
+      if (count >= 3) discountRate = 0.15;
+      else if (count === 2) discountRate = 0.10;
+
+      const discountEgp = Math.round(subtotalEgp * discountRate);
+      const finalEgp = subtotalEgp - discountEgp;
+
+      return { items, count, subtotalEgp, totalHours, discountRate, discountEgp, finalEgp };
+    }
+
+    function renderPackageBuilder() {
+      const listContainer = document.getElementById('builder-checklist');
+      listContainer.innerHTML = catalogItems.map(item => {
+        const checked = selectedBundleIds.has(item.id);
+        return `
+          <label class="builder-item ${checked ? 'checked' : ''}">
+            <div class="builder-item-left">
+              <input type="checkbox" value="${item.id}" ${checked ? 'checked' : ''}>
+              <div>
+                <div class="builder-item-title">${item.title}</div>
+                <div class="builder-item-sub">${item.brandBadge} • ${item.hours > 0 ? item.hours + ' ساعة' : 'استلام فوري'}</div>
+              </div>
+            </div>
+            <span class="builder-item-price">${formatPrice(item.priceEgp)}</span>
+          </label>
+        `;
+      }).join('');
+
+      listContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedBundleIds.add(cb.value);
+          else selectedBundleIds.delete(cb.value);
+          renderPackageBuilder();
+          renderCatalogGrid();
+        });
+      });
+
+      const stats = calculateBundleStats();
+      const banner = document.getElementById('discount-banner');
+      if (stats.count >= 3) {
+        banner.textContent = '🎉 مبروك! تم تفعيل أقصى خصم باقة متكاملة (15% خصم فوري)';
+      } else if (stats.count === 2) {
+        banner.textContent = '🔥 تم تفعيل خصم 10%! أضف خدمة ثالثة لرفع الخصم إلى 15%';
+      } else {
+        banner.textContent = '💡 اختر خدمتين للحصول على خصم 10% أو 3 خدمات لخصم 15%!';
+      }
+
+      document.getElementById('summary-count').textContent = stats.count;
+      document.getElementById('summary-time').textContent = stats.totalHours > 0 ? `${stats.totalHours} ساعة` : 'استلام / شحن';
+      document.getElementById('summary-subtotal').textContent = formatPrice(stats.subtotalEgp);
+      document.getElementById('summary-discount-label').textContent = `الخصم التشجيعي (${Math.round(stats.discountRate * 100)}%):`;
+      document.getElementById('summary-discount-val').textContent = `- ${formatPrice(stats.discountEgp)}`;
+      document.getElementById('summary-final').textContent = formatPrice(stats.finalEgp);
+
+      const bookingPkgText = document.getElementById('booking-package-text');
+      const bookingPkgPrice = document.getElementById('booking-package-price');
+      if (stats.count > 0) {
+        bookingPkgText.textContent = stats.items.map(i => i.title).join(' + ');
+        bookingPkgPrice.textContent = `الإجمالي بعد الخصم: ${formatPrice(stats.finalEgp)}`;
+      } else {
+        bookingPkgText.textContent = 'لم يتم تحديد باقة بعد (اختر من حاسبة الباقات أو حدد خدمة بالأسفل)';
+        bookingPkgPrice.textContent = '';
+      }
+    }
+
+    document.getElementById('apply-package-btn').addEventListener('click', () => {
+      const stats = calculateBundleStats();
+      if (stats.count === 0) {
+        showToast('⚠️ اختر خدمة واحدة على الأقل أولاً');
+        return;
+      }
+      document.getElementById('service').value = 'باقة مخصصة من حاسبة الباقات';
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast('✅ تم نقل الباقة والخصم إلى نموذج الحجز');
+    });
+
+    document.getElementById('send-package-wa-btn').addEventListener('click', () => {
+      const stats = calculateBundleStats();
+      if (stats.count === 0) {
+        showToast('⚠️ اختر خدمة واحدة على الأقل لإرسال الباقة');
+        return;
+      }
+      const lines = stats.items.map(i => `• ${i.title} (${formatPrice(i.priceEgp)})`).join('\n');
+      const msg = `مرحباً مركز Kahraba (كهربا) ⚡\nقمت بتكوين باقة من الموقع:\n${lines}\n\n` +
+        `المجموع قبل الخصم: ${formatPrice(stats.subtotalEgp)}\n` +
+        `خصم الباقة (${Math.round(stats.discountRate * 100)}%): -${formatPrice(stats.discountEgp)}\n` +
+        `الإجمالي النهائي: ${formatPrice(stats.finalEgp)}`;
+      openWhatsAppWithText(msg);
+    });
+
+    // =========================================================
+    // 4. قاعدة بيانات شاملة للماركات والموديلات والتعديلات مع صور حقيقية لكل موديل
+    // =========================================================
+    const carDatabase = {
+      'مرسيدس (Mercedes-Benz)': {
+        wiki: 'Mercedes-Benz_C-Class_(W205)|Mercedes-Benz_C-Class',
+        modelWiki: {
+          'C-Class (W204 / W205)': 'Mercedes-Benz_C-Class_(W205)|Mercedes-Benz_C-Class',
+          'E-Class (W212 / W213)': 'Mercedes-Benz_E-Class_(W213)|Mercedes-Benz_E-Class',
+          'CLA 180 / 200': 'Mercedes-Benz_CLA',
+          'GLA / GLC': 'Mercedes-Benz_GLC|Mercedes-Benz_GLA',
+          'S-Class (W221 / W222)': 'Mercedes-Benz_S-Class_(W222)|Mercedes-Benz_S-Class',
+          'A-Class / B-Class': 'Mercedes-Benz_A-Class_(W177)|Mercedes-Benz_A-Class'
+        },
+        protocol: 'CAN-Bus NTG 5.0 / 5.5 / MBUX — توصيل فيش OEM بدون قطع أسلاك',
+        models: ['C-Class (W204 / W205)', 'E-Class (W212 / W213)', 'CLA 180 / 200', 'GLA / GLC', 'S-Class (W221 / W222)', 'A-Class / B-Class'],
+        mods: [
+          { id: 'ambient', name: 'طقم أمبيانت لايت سيمفوني 64 لون (أكريليك للأبواب والتابلوه)', priceEgp: 7500, defaultOn: true },
+          { id: 'turbine', name: 'فتحات تكييف تيربين مضيئة متزامنة مع الألوان (Turbine Vents)', priceEgp: 4500, defaultOn: true },
+          { id: 'screen', name: 'شاشة OEM+ عريضة 12.3 بوصة + Apple CarPlay لاسلكي', priceEgp: 12500, defaultOn: true },
+          { id: 'cluster', name: 'تحديث العدادات إلى شاشة ديجيتال رياضية (Digital Cluster)', priceEgp: 14500, defaultOn: false },
+          { id: 'cam360', name: 'كاميرا خلفية AHD 1080p أو نظام كاميرات 360° محيطية', priceEgp: 2400, defaultOn: false },
+          { id: 'led', name: 'طقم لمبات LED أمامي Nighteye / CSP 6000K CAN-Bus', priceEgp: 1850, defaultOn: false },
+          { id: 'window', name: 'برمجة ووحدة ضم مرايات ورفع زجاج بالريموت', priceEgp: 1600, defaultOn: false },
+          { id: 'tesa', name: 'عزل وتقفيل الضفيرة بشريط Tesa الألماني + فيوزات حماية', priceEgp: 2200, defaultOn: false }
+        ]
+      },
+      'بي إم دبليو (BMW)': {
+        wiki: 'BMW_3_Series_(G20)|BMW_3_Series',
+        modelWiki: {
+          '3 Series (F30 / G20)': 'BMW_3_Series_(G20)|BMW_3_Series_(F30)',
+          '3 Series (E90)': 'BMW_3_Series_(E90)|BMW_3_Series',
+          '5 Series (F10 / G30)': 'BMW_5_Series_(G30)|BMW_5_Series',
+          '1 Series / 2 Series': 'BMW_1_Series|BMW_2_Series',
+          'X1 / X3 / X5': 'BMW_X3|BMW_X5',
+          '4 Series Gran Coupe': 'BMW_4_Series'
+        },
+        protocol: 'CAN-Bus CIC / NBT / EVO iDrive — دمج كامل مع شاشة السيارة الأصلية',
+        models: ['3 Series (F30 / G20)', '3 Series (E90)', '5 Series (F10 / G30)', '1 Series / 2 Series', 'X1 / X3 / X5', '4 Series Gran Coupe'],
+        mods: [
+          { id: 'ambient', name: 'طقم أمبيانت لايت مزدوج اللون مدمج مع قائمة iDrive الأصلية', priceEgp: 6800, defaultOn: true },
+          { id: 'screen', name: 'شاشة لمس 12.3 بوصة + Apple CarPlay & Android Auto', priceEgp: 11800, defaultOn: true },
+          { id: 'cluster', name: 'تحديث العدادات إلى عدادات 6WB ديجيتال بالكامل', priceEgp: 15000, defaultOn: false },
+          { id: 'cam360', name: 'كاميرا خلفية تفاعلية تتحرك مع الطارة (AHD 1080p)', priceEgp: 2100, defaultOn: true },
+          { id: 'led', name: 'تحديث إضاءة الفوانيس وحلقات Angel Eyes إلى LED 6000K', priceEgp: 2200, defaultOn: false },
+          { id: 'footwell', name: 'إضاءة أرضية ومقابض أبواب مخفية (4 مناطق)', priceEgp: 1500, defaultOn: false },
+          { id: 'tesa', name: 'عزل وتقفيل ضفيرة الطبلون بشريط Tesa الألماني', priceEgp: 2200, defaultOn: false }
+        ]
+      },
+      'كيا (KIA)': {
+        wiki: 'Kia_Forte|Kia_K3',
+        modelWiki: {
+          'Cerato K3 / Grand Cerato': 'Kia_Forte|Kia_K3',
+          'Sportage (2016 - 2024)': 'Kia_Sportage',
+          'Carens': 'Kia_Carens',
+          'Rio': 'Kia_Rio',
+          'Soul': 'Kia_Soul',
+          'K5 / Optima': 'Kia_K5|Kia_Optima',
+          'Picanto': 'Kia_Picanto'
+        },
+        protocol: 'KIA CAN-Bus Decoder — دعم كامل لأزرار الطارة وقراءة فتح الأبواب',
+        models: ['Cerato K3 / Grand Cerato', 'Sportage (2016 - 2024)', 'Carens', 'Rio', 'Soul', 'K5 / Optima', 'Picanto'],
+        mods: [
+          { id: 'ambient', name: 'طقم أمبيانت لايت سيمفوني 64 لون (أبواب + تابلوه + أرجل)', priceEgp: 4200, defaultOn: true },
+          { id: 'screen', name: 'شاشة أندرويد 10 بوصة QLED + Apple CarPlay بفريم فابريكا', priceEgp: 6500, defaultOn: true },
+          { id: 'window', name: 'وحدة رفع زجاج وضم مرايات أوتوماتيك بالريموت (Plug & Play)', priceEgp: 1300, defaultOn: true },
+          { id: 'cam360', name: 'كاميرا خلفية ليلية AHD 1080p عدسة زجاجية 170°', priceEgp: 1350, defaultOn: false },
+          { id: 'led', name: 'طقم لمبات LED أمامي Nighteye / CSP 6000K CAN-Bus', priceEgp: 1550, defaultOn: false },
+          { id: 'turbine', name: 'إضاءة كونسول وحامل أكواب محيطية متزامنة', priceEgp: 2400, defaultOn: false },
+          { id: 'tesa', name: 'عزل وتقوية الضفيرة بشريط Tesa الألماني', priceEgp: 1900, defaultOn: false }
+        ]
+      },
+      'هيونداي (Hyundai)': {
+        wiki: 'Hyundai_Elantra',
+        modelWiki: {
+          'Elantra AD / CN7': 'Hyundai_Elantra',
+          'Elantra MD / HD': 'Hyundai_Elantra',
+          'Tucson NX4 / TL': 'Hyundai_Tucson',
+          'Accent RB / HCI': 'Hyundai_Accent',
+          'Creta': 'Hyundai_Creta',
+          'i10 / i30': 'Hyundai_i30|Hyundai_i10',
+          'Verna': 'Hyundai_Accent|Hyundai_Verna'
+        },
+        protocol: 'Hyundai OEM Harness — توصيل فيشة في فيشة بدون تعديل ضفيرة',
+        models: ['Elantra AD / CN7', 'Elantra MD / HD', 'Tucson NX4 / TL', 'Accent RB / HCI', 'Creta', 'i10 / i30', 'Verna'],
+        mods: [
+          { id: 'ambient', name: 'طقم أمبيانت لايت سيمفوني 64 لون (18 قطعة أكريليك)', priceEgp: 4200, defaultOn: true },
+          { id: 'screen', name: 'شاشة أندرويد 10 بوصة QLED + Apple CarPlay لاسلكي', priceEgp: 6500, defaultOn: true },
+          { id: 'led', name: 'طقم لمبات LED أمامي عالي الإضاءة 6000K (واطي وعالي)', priceEgp: 1550, defaultOn: true },
+          { id: 'window', name: 'وحدة رفع زجاج وضم مرايات أوتوماتيك بالريموت', priceEgp: 1300, defaultOn: false },
+          { id: 'cam360', name: 'كاميرا خلفية ليلية AHD 1080p + حساسات ركن', priceEgp: 1450, defaultOn: false },
+          { id: 'footwell', name: 'إضاءة أرضية Footwell LED ذكية 4 مناطق', priceEgp: 1200, defaultOn: false },
+          { id: 'tesa', name: 'إصلاح وعزل ضفيرة السيارة بشريط Tesa الألماني', priceEgp: 1900, defaultOn: false }
+        ]
+      },
+      'تويوتا (Toyota)': {
+        wiki: 'Toyota_Corolla_(E210)|Toyota_Corolla',
+        modelWiki: {
+          'Corolla (2014 - 2024)': 'Toyota_Corolla_(E210)|Toyota_Corolla',
+          'Corolla E120 / E150': 'Toyota_Corolla_(E120)|Toyota_Corolla',
+          'Yaris': 'Toyota_Yaris',
+          'C-HR': 'Toyota_C-HR',
+          'RAV4': 'Toyota_RAV4',
+          'Camry': 'Toyota_Camry',
+          'Fortuner': 'Toyota_Fortuner'
+        },
+        protocol: 'Toyota Direct Plug & Play — دعم كاميرا الوكالة وأزرار الطارة',
+        models: ['Corolla (2014 - 2024)', 'Corolla E120 / E150', 'Yaris', 'C-HR', 'RAV4', 'Camry', 'Fortuner'],
+        mods: [
+          { id: 'screen', name: 'شاشة أندرويد 10 بوصة QLED + Apple CarPlay بفريم فابريكا', priceEgp: 6800, defaultOn: true },
+          { id: 'ambient', name: 'طقم أمبيانت لايت سيمفوني 64 لون للأبواب والتابلوه', priceEgp: 4200, defaultOn: true },
+          { id: 'window', name: 'وحدة رفع زجاج وضم مرايات أوتوماتيك OBD / Plug & Play', priceEgp: 1350, defaultOn: true },
+          { id: 'led', name: 'طقم عدسات ولمبات LED أمامي 6000K', priceEgp: 1650, defaultOn: false },
+          { id: 'cam360', name: 'كاميرا خلفية AHD 1080p عدسة سوني ليلية', priceEgp: 1350, defaultOn: false },
+          { id: 'obd', name: 'جهاز فحص الأعطال الذكي ELM327 OBD2 بلوتوث', priceEgp: 650, defaultOn: false },
+          { id: 'tesa', name: 'عزل وتقفيل الضفيرة بشريط Tesa الألماني', priceEgp: 1900, defaultOn: false }
+        ]
+      },
+      'نيسان (Nissan)': {
+        wiki: 'Nissan_Sunny|Nissan_Sentra',
+        modelWiki: {
+          'Sunny N17 / N16': 'Nissan_Sunny|Nissan_Almera',
+          'Sentra': 'Nissan_Sentra',
+          'Qashqai (J11 / J12)': 'Nissan_Qashqai',
+          'Juke': 'Nissan_Juke',
+          'Tiida': 'Nissan_Tiida',
+          'X-Trail': 'Nissan_X-Trail'
+        },
+        protocol: 'Nissan ISO / CAN-Bus Harness — حماية كاملة لدوائر الكهرباء',
+        models: ['Sunny N17 / N16', 'Sentra', 'Qashqai (J11 / J12)', 'Juke', 'Tiida', 'X-Trail'],
+        mods: [
+          { id: 'screen', name: 'شاشة أندرويد 10 بوصة QLED + Apple CarPlay بفريم فابريكا', priceEgp: 6200, defaultOn: true },
+          { id: 'ambient', name: 'طقم أمبيانت لايت سيمفوني 64 لون (أكريليك مخفي)', priceEgp: 4000, defaultOn: true },
+          { id: 'led', name: 'طقم لمبات LED أمامي Nighteye 6000K (عالي وواطي وفوجات)', priceEgp: 1550, defaultOn: true },
+          { id: 'cam360', name: 'كاميرا خلفية ليلية AHD 1080p', priceEgp: 1300, defaultOn: false },
+          { id: 'window', name: 'وحدة رفع زجاج أوتوماتيك بالريموت', priceEgp: 1200, defaultOn: false },
+          { id: 'tesa', name: 'تقفيل وعزل ضفيرة الطبلون بشريط Tesa الألماني', priceEgp: 1850, defaultOn: false }
+        ]
+      },
+      'فولكس فاجن وسكودا وأودي (VAG)': {
+        wiki: 'Volkswagen_Passat|Volkswagen_Golf',
+        modelWiki: {
+          'VW Passat / Jetta / Golf': 'Volkswagen_Passat|Volkswagen_Golf',
+          'VW Tiguan': 'Volkswagen_Tiguan',
+          'Skoda Octavia A7 / A8': 'Škoda_Octavia',
+          'Skoda Superb / Kodiaq': 'Škoda_Superb|Škoda_Kodiaq',
+          'Audi A3 / A4 / Q3': 'Audi_A4|Audi_A3',
+          'Seat Leon / Ibiza': 'SEAT_León|SEAT_Ibiza'
+        },
+        protocol: 'VAG MQB / PQ CAN-Bus Gateway — بدون أي أخطاء على جهاز VCDS',
+        models: ['VW Passat / Jetta / Golf', 'VW Tiguan', 'Skoda Octavia A7 / A8', 'Skoda Superb / Kodiaq', 'Audi A3 / A4 / Q3', 'Seat Leon / Ibiza'],
+        mods: [
+          { id: 'ambient', name: 'طقم أمبيانت لايت MQB متوافق مع كمبيوتر السيارة (64 لون)', priceEgp: 5500, defaultOn: true },
+          { id: 'screen', name: 'شاشة MIB / Android QLED 10 بوصة + Apple CarPlay', priceEgp: 7800, defaultOn: true },
+          { id: 'cam360', name: 'كاميرا خلفية شعار / مقبض شنطة AHD 1080p', priceEgp: 2200, defaultOn: true },
+          { id: 'led', name: 'طقم لمبات LED CAN-Bus مقاوم لأخطاء الطبلون الألماني', priceEgp: 1850, defaultOn: false },
+          { id: 'footwell', name: 'إضاءة أرضية OEM مع تحكم من شاشة السيارة', priceEgp: 1600, defaultOn: false },
+          { id: 'tesa', name: 'عزل الضفائر بشريط قماش Tesa الألماني الأصلي', priceEgp: 2200, defaultOn: false }
+        ]
+      },
+      'سيارات صينية (MG / Chery / BYD / Geely)': {
+        wiki: 'MG_6|MG_ZS',
+        modelWiki: {
+          'MG 5 / MG 6 / MG ZS / RX5': 'MG_6|MG_ZS',
+          'Chery Tiggo 7 / Tiggo 8 / Arrizo 5': 'Chery_Tiggo_7|Chery_Tiggo_8',
+          'BYD F3 / L3 / Song Plus': 'BYD_F3|BYD_Song',
+          'Geely Emgrand / Coolray': 'Geely_Emgrand|Geely_Coolray',
+          'Haval Jolion / H6': 'Haval_H6|Haval_Jolion',
+          'Jetour X70 / X90': 'Jetour_X70|Chery_Tiggo_8'
+        },
+        protocol: 'Chinese CAN-Bus Decoder — قراءة فتح الأبواب والمكيف على الشاشة',
+        models: ['MG 5 / MG 6 / MG ZS / RX5', 'Chery Tiggo 7 / Tiggo 8 / Arrizo 5', 'BYD F3 / L3 / Song Plus', 'Geely Emgrand / Coolray', 'Haval Jolion / H6', 'Jetour X70 / X90'],
+        mods: [
+          { id: 'ambient', name: 'طقم أمبيانت لايت سيمفوني 64 لون + إضاءة أرضية Footwell', priceEgp: 4400, defaultOn: true },
+          { id: 'screen', name: 'شاشة أندرويد 10 بوصة QLED + Apple CarPlay', priceEgp: 6500, defaultOn: true },
+          { id: 'led', name: 'طقم عدسات ولمبات LED أمامي 6000K CAN-Bus', priceEgp: 1600, defaultOn: true },
+          { id: 'cam360', name: 'كاميرا خلفية ليلية AHD 1080p أو كاميرات 360°', priceEgp: 1450, defaultOn: false },
+          { id: 'window', name: 'وحدة رفع زجاج وضم مرايات أوتوماتيك', priceEgp: 1300, defaultOn: false },
+          { id: 'tesa', name: 'تقفيل وعزل الضفيرة بشريط Tesa الألماني + منظم جهد', priceEgp: 2100, defaultOn: false }
+        ]
+      },
+      'شيفروليه وأوبل (Chevrolet & Opel)': {
+        wiki: 'Chevrolet_Cruze|Opel_Astra',
+        modelWiki: {
+          'Chevrolet Optra / New Optra': 'Chevrolet_Optra|Daewoo_Lacetti',
+          'Chevrolet Aveo / Cruze': 'Chevrolet_Cruze|Chevrolet_Aveo',
+          'Chevrolet Malibu / Captiva': 'Chevrolet_Malibu|Chevrolet_Captiva',
+          'Opel Astra J / K': 'Opel_Astra',
+          'Opel Insignia / Crossland': 'Opel_Insignia',
+          'Opel Vectra': 'Opel_Vectra'
+        },
+        protocol: 'GM / Opel CAN-Bus & ISO Harness — توصيل آمن بفيوزات مستقلة',
+        models: ['Chevrolet Optra / New Optra', 'Chevrolet Aveo / Cruze', 'Chevrolet Malibu / Captiva', 'Opel Astra J / K', 'Opel Insignia / Crossland', 'Opel Vectra'],
+        mods: [
+          { id: 'screen', name: 'شاشة أندرويد 10 بوصة QLED + فريم فابريكا + CarPlay', priceEgp: 6400, defaultOn: true },
+          { id: 'ambient', name: 'طقم أمبيانت لايت سيمفوني 64 لون للأبواب والتابلوه', priceEgp: 4200, defaultOn: true },
+          { id: 'led', name: 'طقم لمبات LED أمامي Nighteye 6000K CAN-Bus', priceEgp: 1550, defaultOn: true },
+          { id: 'cam360', name: 'كاميرا خلفية ليلية AHD 1080p', priceEgp: 1350, defaultOn: false },
+          { id: 'window', name: 'وحدة رفع زجاج أوتوماتيك بالريموت', priceEgp: 1250, defaultOn: false },
+          { id: 'tesa', name: 'إصلاح وتقوية ضفيرة الكهرباء بشريط Tesa الألماني', priceEgp: 2000, defaultOn: false }
+        ]
+      },
+      'دايو وكلاسيك (Daewoo / Fiat / Renault)': {
+        wiki: 'Daewoo_Lanos|Daewoo_Nubira',
+        modelWiki: {
+          'Daewoo Lanos 1 & 2': 'Daewoo_Lanos',
+          'Daewoo Nubira 1 & 2': 'Daewoo_Nubira',
+          'Daewoo Juliet / Leganza': 'Daewoo_Leganza|Daewoo_Lanos',
+          'Fiat Tipo / Punto / Siena': 'Fiat_Tipo|Fiat_Punto',
+          'Renault Logan / Sandero / Megane': 'Dacia_Logan|Renault_Mégane',
+          'Peugeot 301 / 508': 'Peugeot_301|Peugeot_508'
+        },
+        protocol: 'إعادة بناء وتقوية الضفيرة بفيش ISO قياسية وكتاوت حماية مستقلة',
+        models: ['Daewoo Lanos 1 & 2', 'Daewoo Nubira 1 & 2', 'Daewoo Juliet / Leganza', 'Fiat Tipo / Punto / Siena', 'Renault Logan / Sandero / Megane', 'Peugeot 301 / 508'],
+        mods: [
+          { id: 'tesa', name: 'إعادة تقفيل وعزل الضفيرة الكامل بفيش ISO وشريط Tesa', priceEgp: 2200, defaultOn: true },
+          { id: 'screen', name: 'شاشة أندرويد 9 / 10 بوصة QLED + كاميرا خلفية ليلية', priceEgp: 5800, defaultOn: true },
+          { id: 'ambient', name: 'طقم أمبيانت لايت داخلي 64 لون + إضاءة أرضية Footwell', priceEgp: 3800, defaultOn: true },
+          { id: 'led', name: 'تقوية كتاوت النور + طقم لمبات LED أمامي 6000K', priceEgp: 1750, defaultOn: false },
+          { id: 'window', name: 'وحدة رفع زجاج أوتوماتيك + سنتر لوك بالريموت', priceEgp: 1200, defaultOn: false },
+          { id: 'obd', name: 'جهاز فحص الأعطال ELM327 OBD2 (للموديلات الداعمة)', priceEgp: 650, defaultOn: false }
+        ]
+      }
+    };
+
+    const quickPopularCars = [
+      { label: 'Mercedes C200', brand: 'مرسيدس (Mercedes-Benz)', model: 'C-Class (W204 / W205)' },
+      { label: 'BMW 320i', brand: 'بي إم دبليو (BMW)', model: '3 Series (F30 / G20)' },
+      { label: 'KIA Cerato', brand: 'كيا (KIA)', model: 'Cerato K3 / Grand Cerato' },
+      { label: 'Hyundai Elantra', brand: 'هيونداي (Hyundai)', model: 'Elantra AD / CN7' },
+      { label: 'Toyota Corolla', brand: 'تويوتا (Toyota)', model: 'Corolla (2014 - 2024)' },
+      { label: 'Nissan Sunny', brand: 'نيسان (Nissan)', model: 'Sunny N17 / N16' },
+      { label: 'MG 6', brand: 'سيارات صينية (MG / Chery / BYD / Geely)', model: 'MG 5 / MG 6 / MG ZS / RX5' },
+      { label: 'Daewoo Lanos', brand: 'دايو وكلاسيك (Daewoo / Fiat / Renault)', model: 'Daewoo Lanos 1 & 2' }
+    ];
+
+    const ambientSwatches = [
+      { name: 'تركوازي كهربا', hex: '#2dd4bf' },
+      { name: 'أزرق ملكي', hex: '#3b82f6' },
+      { name: 'بنفسجي نيون', hex: '#a855f7' },
+      { name: 'أحمر رياضي', hex: '#f43f5e' },
+      { name: 'ذهبي دافئ', hex: '#fbbf24' },
+      { name: 'أخضر زمردي', hex: '#22c55e' },
+      { name: 'برتقالي ناري', hex: '#f97316' },
+      { name: 'أبيض ثلجي', hex: '#e2e8f0' }
+    ];
+
+    let inspBrand = 'مرسيدس (Mercedes-Benz)';
+    let inspModel = carDatabase['مرسيدس (Mercedes-Benz)'].models[0];
+    let inspModsSet = new Set(['ambient', 'turbine', 'screen']);
+    let inspHex = '#2dd4bf';
+
+    function initInspiration() {
+      const brandSel = document.getElementById('insp-brand');
+      const modelSel = document.getElementById('insp-model');
+      const swatchBox = document.getElementById('color-swatches');
+      const quickBox = document.getElementById('quick-cars-chips');
+
+      // أزرار الاختيار السريع
+      quickBox.innerHTML = quickPopularCars.map((qc, idx) => `
+        <button type="button" class="quick-car-chip ${idx === 0 ? 'active' : ''}" data-qidx="${idx}">${qc.label}</button>
+      `).join('');
+
+      quickBox.querySelectorAll('.quick-car-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = quickPopularCars[Number(btn.getAttribute('data-qidx'))];
+          if (!item) return;
+          quickBox.querySelectorAll('.quick-car-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          inspBrand = item.brand;
+          brandSel.value = item.brand;
+          loadBrandModels(item.brand, item.model);
+          showToast(`🚗 تم تحميل إعدادات وصورة ${item.label}`);
+        });
+      });
+
+      brandSel.innerHTML = Object.keys(carDatabase).map(b => `<option value="${b}">${b}</option>`).join('');
+      swatchBox.innerHTML = ambientSwatches.map(s => `
+        <button type="button" class="swatch-btn ${s.hex === inspHex ? 'active' : ''}"
+          style="background:${s.hex}; box-shadow: 0 0 12px ${s.hex}77;"
+          title="${s.name}" data-hex="${s.hex}"></button>
+      `).join('');
+
+      swatchBox.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          inspHex = btn.getAttribute('data-hex');
+          swatchBox.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderInspirationPreview();
+        });
+      });
+
+      brandSel.addEventListener('change', () => {
+        inspBrand = brandSel.value;
+        loadBrandModels(inspBrand);
+      });
+
+      modelSel.addEventListener('change', () => {
+        inspModel = modelSel.value;
+        renderInspirationPreview();
+      });
+
+      document.getElementById('insp-select-all-btn').addEventListener('click', () => {
+        const mods = carDatabase[inspBrand].mods;
+        if (inspModsSet.size === mods.length) {
+          inspModsSet.clear();
+          showToast('تم إلغاء تحديد الإضافات');
+        } else {
+          inspModsSet = new Set(mods.map(m => m.id));
+          showToast('✅ تم تحديد الباقة الكاملة للسيارة');
+        }
+        renderInspirationMods();
+        renderInspirationPreview();
+      });
+
+      loadBrandModels(inspBrand);
+    }
+
+    function loadBrandModels(brand, preferredModel = null) {
+      const data = carDatabase[brand];
+      const modelSel = document.getElementById('insp-model');
+      modelSel.innerHTML = data.models.map(m => `<option value="${m}">${m}</option>`).join('');
+      inspModel = preferredModel && data.models.includes(preferredModel) ? preferredModel : data.models[0];
+      modelSel.value = inspModel;
+      inspModsSet = new Set(data.mods.filter(m => m.defaultOn).map(m => m.id));
+      renderInspirationMods();
+      renderInspirationPreview();
+    }
+
+    function renderInspirationMods() {
+      const mods = carDatabase[inspBrand].mods;
+      const container = document.getElementById('insp-mods-list');
+      container.innerHTML = mods.map(m => {
+        const checked = inspModsSet.has(m.id);
+        return `
+          <label class="builder-item ${checked ? 'checked' : ''}" style="padding:10px 14px;">
+            <div class="builder-item-left">
+              <input type="checkbox" value="${m.id}" ${checked ? 'checked' : ''}>
+              <span style="font-size:0.89em; font-weight:600;">${m.name}</span>
+            </div>
+            <span class="builder-item-price">${formatPrice(m.priceEgp)}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) inspModsSet.add(cb.value);
+          else inspModsSet.delete(cb.value);
+          renderInspirationMods();
+          renderInspirationPreview();
+        });
+      });
+    }
+
+    function renderInspirationPreview() {
+      const data = carDatabase[inspBrand];
+      const activeMods = data.mods.filter(m => inspModsSet.has(m.id));
+      const totalEgp = activeMods.reduce((s, m) => s + m.priceEgp, 0);
+      const hasAmbient = inspModsSet.has('ambient') || inspModsSet.has('turbine') || inspModsSet.has('footwell');
+      const modelWikiKey = (data.modelWiki && data.modelWiki[inspModel]) || data.wiki;
+
+      document.getElementById('ambient-color-picker').style.opacity = hasAmbient ? '1' : '0.45';
+      document.getElementById('live-preview-title').textContent = `معاينة حية: ${inspBrand.split('(')[0].trim()} — ${inspModel}`;
+
+      const chipsHtml = activeMods.length
+        ? activeMods.map(m => `<span class="live-chip">✓ ${m.name.split('+')[0].split('(')[0].trim()}</span>`).join('')
+        : `<span class="live-chip">اختر تحديثاً من القائمة لمعاينة النتيجة</span>`;
+
+      const stageEl = document.getElementById('live-cabin-stage');
+      stageEl.innerHTML = `
+        <img src="${makeCarFallbackSvg(inspModel)}" data-wiki="${modelWikiKey}" alt="${inspBrand} ${inspModel}"
+          style="filter: ${hasAmbient ? 'brightness(0.95) contrast(1.1) saturate(1.18)' : 'brightness(0.88) saturate(0.9)'};">
+        <div class="live-cabin-glow" style="
+          opacity: ${hasAmbient ? '0.42' : '0'};
+          background: radial-gradient(circle at 50% 62%, ${inspHex}, transparent 72%);
+          box-shadow: inset 0 -24px 48px ${inspHex}66;
+        "></div>
+        <div class="live-cabin-badges">${chipsHtml}</div>
+      `;
+      hydrateWikiImages(stageEl);
+
+      document.getElementById('insp-selected-count').textContent = `التحديثات المختارة: ${activeMods.length} من ${data.mods.length}`;
+      document.getElementById('insp-total-price').textContent = formatPrice(totalEgp);
+    }
+
+    document.getElementById('insp-apply-booking').addEventListener('click', () => {
+      setBookingBrandAndModel(inspBrand, inspModel);
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast('✅ تم نقل ماركة وموديل السيارة لنموذج الحجز');
+    });
+
+    document.getElementById('insp-send-wa').addEventListener('click', () => {
+      const data = carDatabase[inspBrand];
+      const activeMods = data.mods.filter(m => inspModsSet.has(m.id));
+      const totalEgp = activeMods.reduce((s, m) => s + m.priceEgp, 0);
+      const list = activeMods.map(m => `• ${m.name} (${formatPrice(m.priceEgp)})`).join('\n');
+      const msg = `مرحباً مركز Kahraba (كهربا) ⚡\nجربت معاينة المقصورة الحية لسيارتي:\n` +
+        `السيارة: ${inspBrand} - ${inspModel}\nالتعديلات:\n${list || 'لم يتم تحديد إضافات'}\nالتكلفة التقديرية: ${formatPrice(totalEgp)}`;
+      openWhatsAppWithText(msg);
+    });
+
+    // =========================================================
+    // 5. سجل صيانة المركبات (Vehicle History Log - localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'kahraba_vehicle_records_v1';
+    const defaultRecords = [
+      {
+        plate: 'س أ ر 4582',
+        model: 'KIA Cerato 2021',
+        owner: 'أ. أحمد سامي',
+        mods: 'طقم أمبيانت لايت سيمفوني 64 لون + شاشة QLED 10 بوصة + وحدة رفع زجاج',
+        date: '2026-10-15',
+        warrantyMonths: 12
+      },
+      {
+        plate: 'ط ن ط 1924',
+        model: 'Mercedes C200 2020',
+        owner: 'د. كريم محمود',
+        mods: 'فتحات تكييف تيربين مضيئة + أمبيانت لايت 64 لون + عزل ضفيرة Tesa',
+        date: '2026-11-02',
+        warrantyMonths: 12
+      },
+      {
+        plate: 'م ص ر 7310',
+        model: 'Toyota Corolla 2022',
+        owner: 'م. طارق حسن',
+        mods: 'شاشة أندرويد 10 بوصة + كاميرا ليلية AHD',
+        date: '2025-08-10',
+        warrantyMonths: 12
+      }
+    ];
+
+    function getVehicleRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRecords));
+          return defaultRecords;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return defaultRecords;
+      }
+    }
+
+    function saveVehicleRecords(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function isWarrantyValid(dateStr, months) {
+      const start = new Date(dateStr);
+      const end = new Date(start);
+      end.setMonth(end.getMonth() + Number(months));
+      return {
+        valid: end >= new Date(),
+        endDate: end.toISOString().split('T')[0]
+      };
+    }
+
+    function renderPlateResults(filterQuery = '') {
+      const container = document.getElementById('plate-results');
+      const records = getVehicleRecords();
+      const normQ = filterQuery.replace(/\s+/g, '').toLowerCase();
+
+      const matched = normQ
+        ? records.filter(r => r.plate.replace(/\s+/g, '').toLowerCase().includes(normQ) || r.model.toLowerCase().includes(normQ))
+        : records;
+
+      if (!matched.length) {
+        container.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted); background:var(--card); border-radius:10px;">
+          لم يتم العثور على سجل مطابق لرقم اللوحة المدخل.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = matched.map(r => {
+        const w = isWarrantyValid(r.date, r.warrantyMonths);
+        return `
+          <div class="record-card">
+            <div class="record-head">
+              <span class="egy-plate">${r.plate}</span>
+              <span class="warranty-pill ${w.valid ? 'valid' : 'expired'}">
+                ${w.valid ? `🛡️ ساري الضمان حتى ${w.endDate}` : `⚠️ انتهى الضمان (${w.endDate})`}
+              </span>
+            </div>
+            <div style="font-weight:700; margin-bottom:4px;">🚗 ${r.model} <span style="color:var(--muted); font-weight:400; font-size:0.86em;">(${r.owner || 'عميل الورشة'})</span></div>
+            <div style="font-size:0.9em; color:var(--accent); margin-bottom:6px;">🔧 ${r.mods}</div>
+            <div style="font-size:0.8em; color:var(--muted);">📅 تاريخ التركيب: ${r.date} • مدة الضمان: ${r.warrantyMonths} شهر</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('plate-search-btn').addEventListener('click', () => {
+      renderPlateResults(document.getElementById('plate-search-input').value);
+    });
+    document.getElementById('plate-search-input').addEventListener('input', e => {
+      renderPlateResults(e.target.value);
+    });
+    document.getElementById('plate-show-all-btn').addEventListener('click', () => {
+      document.getElementById('plate-search-input').value = '';
+      renderPlateResults('');
+    });
+
+    document.getElementById('vehicle-log-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const plate = document.getElementById('log-plate').value.trim();
+      const model = document.getElementById('log-model').value.trim();
+      const owner = document.getElementById('log-owner').value.trim();
+      const warrantyMonths = Number(document.getElementById('log-warranty').value);
+      const mods = document.getElementById('log-mods').value.trim();
+
+      if (!plate || !model || !mods) return;
+
+      const records = getVehicleRecords();
+      records.unshift({
+        plate,
+        model,
+        owner: owner || 'عميل الورشة',
+        mods,
+        date: new Date().toISOString().split('T')[0],
+        warrantyMonths
+      });
+      saveVehicleRecords(records);
+      e.target.reset();
+      renderPlateResults(plate);
+      showToast('✅ تم حفظ سجل السيارة والضمان بنجاح');
+    });
+
+    // =========================================================
+    // 6. فحص التوافق الكهربائي (مملوء تلقائياً ومرتبط بالماركة والموديل)
+    // =========================================================
+    function initCompatChecker() {
+      const brandSel = document.getElementById('compat-brand');
+      const modelSel = document.getElementById('compat-model');
+      const brands = Object.keys(carDatabase);
+
+      brandSel.innerHTML = brands.map(b => `<option value="${b}">${b}</option>`).join('');
+
+      function updateCompatModels() {
+        const brand = brandSel.value;
+        const models = carDatabase[brand].models;
+        modelSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+        renderCompatDetails();
+      }
+
+      function renderCompatDetails() {
+        const brand = brandSel.value;
+        const model = modelSel.value;
+        const data = carDatabase[brand];
+        document.getElementById('compat-title').textContent = `تقرير التوافق الكهربائي: ${brand.split('(')[0].trim()} — ${model}`;
+        document.getElementById('compat-list').innerHTML = [
+          `بروتوكول التوصيل: ${data.protocol}`,
+          `عدد الإضافات والتعديلات المعتمدة لهذا الطراز: ${data.mods.length} تعديل جاهز للتركيب بدون قطع أسلاك.`,
+          `حالة الضمان: ضمان 12 شهر شامل القطع والتقفيل بشريط Tesa الألماني وفيوزات حماية مستقلة.`
+        ].map(line => `<li style="background:var(--card); padding:10px 14px; border-radius:8px; border:1px solid var(--card-border);">✓ ${line}</li>`).join('');
+      }
+
+      brandSel.addEventListener('change', updateCompatModels);
+      modelSel.addEventListener('change', renderCompatDetails);
+      updateCompatModels();
+    }
+
+    // =========================================================
+    // 7. الحجز المؤكد عبر الواتساب (قوائم الماركة والموديل والسنة مملوءة بالكامل)
+    // =========================================================
+    function initBookingDropdowns() {
+      const brandSel = document.getElementById('booking-brand');
+      const modelSel = document.getElementById('booking-model');
+      const yearSel = document.getElementById('car-year');
+
+      const brands = Object.keys(carDatabase);
+      brandSel.innerHTML = brands.map(b => `<option value="${b}">${b}</option>`).join('');
+
+      const years = [];
+      for (let y = 2026; y >= 1998; y--) {
+        years.push(`<option value="${y}" ${y === 2021 ? 'selected' : ''}>${y}</option>`);
+      }
+      yearSel.innerHTML = years.join('');
+
+      brandSel.addEventListener('change', () => {
+        setBookingBrandAndModel(brandSel.value);
+      });
+
+      setBookingBrandAndModel('كيا (KIA)', 'Cerato K3 / Grand Cerato');
+    }
+
+    function setBookingBrandAndModel(brandKey, preferredModel = null) {
+      const brandSel = document.getElementById('booking-brand');
+      const modelSel = document.getElementById('booking-model');
+      if (!carDatabase[brandKey]) return;
+
+      brandSel.value = brandKey;
+      const models = carDatabase[brandKey].models;
+      modelSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+      if (preferredModel && models.includes(preferredModel)) {
+        modelSel.value = preferredModel;
+      }
+    }
+
+    function openWhatsAppWithText(text) {
+      const base = WORKSHOP_WA_NUMBER ? `https://wa.me/${WORKSHOP_WA_NUMBER}` : 'https://wa.me/';
+      window.open(`${base}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    document.getElementById('booking-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const brand = document.getElementById('booking-brand').value;
+      const model = document.getElementById('booking-model').value;
+      const year = document.getElementById('car-year').value;
+      const plate = document.getElementById('car-plate').value.trim() || 'غير مسجل';
+      const service = document.getElementById('service').value;
+      const mode = document.getElementById('booking-mode').value;
+      const day = document.getElementById('day').value;
+      const time = document.getElementById('time').value;
+      const notes = document.getElementById('booking-notes').value.trim();
+
+      const stats = calculateBundleStats();
+      let packageDetails = '';
+      if (stats.count > 0) {
+        const itemsList = stats.items.map(i => `  - ${i.title} (${formatPrice(i.priceEgp)})`).join('\n');
+        packageDetails = `\n📦 *تفاصيل الباقة المختارة:*\n${itemsList}\n` +
+          `💰 *الإجمالي بعد خصم ${Math.round(stats.discountRate * 100)}%: ${formatPrice(stats.finalEgp)}*\n`;
+      }
+
+      const msg = `مرحباً مركز *Kahraba | كهربا* ⚡\n` +
+        `أرغب في تأكيد حجز موعد / طلب:\n\n` +
+        `🚗 *السيارة:* ${brand} — ${model} (موديل ${year})\n` +
+        `🔢 *رقم اللوحة:* ${plate}\n` +
+        `🛠️ *الخدمة:* ${service}\n` +
+        `📍 *طريقة التنفيذ:* ${mode}\n` +
+        `📅 *الموعد المقترح:* ${day} — الساعة ${time}\n` +
+        packageDetails +
+        (notes ? `📝 *ملاحظات:* ${notes}\n` : '') +
+        `\nفي انتظار تأكيد الحجز.`;
+
+      openWhatsAppWithText(msg);
+    });
+
+    // زر تبديل العملة
+    document.getElementById('currency-btn').addEventListener('click', () => {
+      currentCurrency = currentCurrency === 'EGP' ? 'USD' : 'EGP';
+      document.getElementById('currency-label').textContent = currentCurrency === 'EGP' ? 'ج.م (EGP)' : '$ (USD)';
+      renderCatalogGrid();
+      renderPackageBuilder();
+      renderInspirationMods();
+      renderInspirationPreview();
+      renderArchiveGrid();
+      showToast(currentCurrency === 'EGP' ? 'تم التحويل إلى الجنيه المصري (ج.م)' : 'تم التحويل إلى الدولار الأمريكي ($)');
+    });
+
+    // زر الوضع الليلي
+    document.getElementById('night-toggle').addEventListener('click', function () {
+      document.body.classList.toggle('night');
+      const on = document.body.classList.contains('night');
+      this.textContent = on ? '☀️ إيقاف المحاكاة الليلية' : '🌙 محاكاة الإضاءة الليلية';
+    });
+
+    // قائمة الموبايل
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.remove('open'));
+    });
+
+    // تشغيل جميع الوحدات عند تحميل الصفحة
+    renderCatalogTabs();
+    renderCatalogGrid();
+    renderArchiveTabs();
+    renderArchiveGrid();
+    renderPackageBuilder();
+    initInspiration();
+    initCompatChecker();
+    initBookingDropdowns();
+    renderPlateResults('');
+  </script>
+</body>
+</html>
